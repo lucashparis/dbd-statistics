@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { PasswordInput } from "@/components/molecules/PasswordInput";
 
 const inputClass =
   "w-full rounded-md border border-subtle bg-surface-2 px-3 py-2 text-sm text-white outline-none transition-colors focus:border-blood";
@@ -36,10 +38,12 @@ export function LoginForm() {
         <span className="text-xs uppercase tracking-widest text-muted">Email</span>
         <input name="email" type="email" required autoComplete="email" className={inputClass} />
       </label>
-      <label className="block space-y-1.5">
-        <span className="text-xs uppercase tracking-widest text-muted">Password</span>
-        <input name="password" type="password" required autoComplete="current-password" className={inputClass} />
-      </label>
+      <PasswordInput name="password" label="Password" required autoComplete="current-password" />
+      <p className="text-right text-xs">
+        <Link href="/forgot-password" className="text-muted transition-colors hover:text-blood">
+          Forgot password?
+        </Link>
+      </p>
       <button
         type="submit"
         disabled={loading}
