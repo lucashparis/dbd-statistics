@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { Session } from "next-auth";
 import { PATCH } from "@/app/api/killers/[id]/win/undo/route";
 import { prisma } from "@/lib/prisma";
@@ -33,6 +33,8 @@ function req(season?: string) {
 }
 
 describe("PATCH /api/killers/[id]/win/undo", () => {
+  afterEach(() => vi.useRealTimers());
+
   beforeEach(() => {
     vi.clearAllMocks();
     authMock.mockResolvedValue(SESSION);
@@ -104,6 +106,9 @@ describe("PATCH /api/killers/[id]/win/undo", () => {
   });
 
   it("looks for the last match inside the selected window only", async () => {
+    // Season 1 only accepts writes while it is the current season.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-08-01T12:00:00.000Z"));
     vi.mocked(prisma.killer.findUnique).mockResolvedValueOnce(killerRow);
     vi.mocked(prisma.match.findFirst).mockResolvedValueOnce(null);
     vi.mocked(prisma.match.count).mockResolvedValue(0);

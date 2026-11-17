@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { Session } from "next-auth";
 import { Prisma } from "@prisma/client";
 import { PATCH } from "@/app/api/killers/[id]/win/route";
@@ -41,6 +41,8 @@ function req(season?: string, perspective?: string) {
 }
 
 describe("PATCH /api/killers/[id]/win", () => {
+  afterEach(() => vi.useRealTimers());
+
   beforeEach(() => {
     vi.clearAllMocks();
     authMock.mockResolvedValue(SESSION);
@@ -121,6 +123,9 @@ describe("PATCH /api/killers/[id]/win", () => {
   });
 
   it("projects the response through the selected season window", async () => {
+    // Season 1 only accepts writes while it is the current season.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-08-01T12:00:00.000Z"));
     vi.mocked(prisma.killer.findUnique).mockResolvedValueOnce(killerRow);
     vi.mocked(prisma.match.count).mockResolvedValue(2);
     await PATCH(req("1"), { params: Promise.resolve({ id: "1" }) });

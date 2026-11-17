@@ -2,6 +2,14 @@ import type { ChangelogEntry } from "@/types/changelog";
 
 const ENTRIES: ChangelogEntry[] = [
   {
+    id: "undo-confirmation",
+    feature: "Undo confirmation",
+    date: "2026-11-16",
+    description:
+      "Undoing a win or a loss now asks for confirmation first, so a stray tap no longer removes a match. The undo button is also disabled when there is nothing to undo.",
+    requestedBy: "Community",
+  },
+  {
     id: "ban-list",
     feature: "Ban list",
     date: "2026-08-09",

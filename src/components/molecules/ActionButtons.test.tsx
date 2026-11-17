@@ -70,4 +70,27 @@ describe("ActionButtons", () => {
     expect(button).toBeEnabled();
     expect(button).not.toHaveAttribute("title");
   });
+
+  it("disables Undo win when canUndoWin is false", () => {
+    render(<ActionButtons killerId={5} {...handlers} canUndoWin={false} />);
+    const undoWin = screen.getByLabelText("Undo win");
+    expect(undoWin).toBeDisabled();
+    fireEvent.click(undoWin);
+    expect(handlers.onUndoWin).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Undo loss")).toBeEnabled();
+  });
+
+  it("disables Undo loss when canUndoLoss is false", () => {
+    render(<ActionButtons killerId={5} {...handlers} canUndoLoss={false} />);
+    const undoLoss = screen.getByLabelText("Undo loss");
+    expect(undoLoss).toBeDisabled();
+    fireEvent.click(undoLoss);
+    expect(handlers.onUndoLoss).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Undo win")).toBeEnabled();
+  });
+
+  it("does not show the read-only hint when only the count disables an undo", () => {
+    render(<ActionButtons killerId={5} {...handlers} canUndoWin={false} />);
+    expect(screen.getByLabelText("Undo win")).not.toHaveAttribute("title");
+  });
 });
