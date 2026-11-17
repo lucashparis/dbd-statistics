@@ -6,7 +6,10 @@ import { KillerImage } from "@/components/atoms/KillerImage";
 import { WinRateBadge } from "@/components/molecules/WinRateBadge";
 import { StatRow } from "@/components/molecules/StatRow";
 import { ActionButtons } from "@/components/molecules/ActionButtons";
+import { ConfirmDialog } from "@/components/molecules/ConfirmDialog";
 import type { KillerStats } from "@/types/killer";
+
+type UndoKind = "win" | "loss";
 
 interface KillerCardProps {
   killer: KillerStats;
@@ -35,6 +38,14 @@ export function KillerCard({
   onKillerClick,
   readOnly = false,
 }: KillerCardProps) {
+  const [pendingUndo, setPendingUndo] = React.useState<UndoKind | null>(null);
+  const undoKind = pendingUndo ?? "win";
+
+  function confirmUndo() {
+    if (pendingUndo === "win") onUndoWin(killer.id);
+    if (pendingUndo === "loss") onUndoLoss(killer.id);
+  }
+
   return (
     <article
       className={cn(
@@ -84,11 +95,22 @@ export function KillerCard({
           loadingUndoLoss={loadingUndoLoss}
           onWin={onWin}
           onLoss={onLoss}
-          onUndoWin={onUndoWin}
-          onUndoLoss={onUndoLoss}
+          onUndoWin={() => setPendingUndo("win")}
+          onUndoLoss={() => setPendingUndo("loss")}
+          canUndoWin={killer.wins > 0}
+          canUndoLoss={killer.losses > 0}
           readOnly={readOnly}
         />
       </div>
+
+      <ConfirmDialog
+        open={pendingUndo !== null}
+        onOpenChange={(open) => !open && setPendingUndo(null)}
+        title={`Undo last ${undoKind}?`}
+        description={`This removes your most recent ${undoKind} logged with ${killer.name} in the selected period. Matches from a crew or streak aren't affected.`}
+        confirmLabel={`Undo ${undoKind}`}
+        onConfirm={confirmUndo}
+      />
     </article>
   );
 }

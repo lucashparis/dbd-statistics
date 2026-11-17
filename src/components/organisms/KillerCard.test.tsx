@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { KillerCard } from "@/components/organisms/KillerCard";
 import type { KillerStats } from "@/types/killer";
 
@@ -87,5 +88,91 @@ describe("KillerCard", () => {
       key: "Enter",
     });
     expect(onKillerClick).toHaveBeenCalledWith(killer);
+  });
+
+  describe("undo confirmation", () => {
+    it("opens a confirmation instead of undoing a win", () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      fireEvent.click(screen.getByLabelText("Undo win"));
+      const dialog = screen.getByRole("alertdialog", { name: "Undo last win?" });
+      expect(dialog).toHaveTextContent("most recent win logged with Trapper");
+      expect(handlers.onUndoWin).not.toHaveBeenCalled();
+    });
+
+    it("undoes the win only after confirming", () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      fireEvent.click(screen.getByLabelText("Undo win"));
+      const dialog = screen.getByRole("alertdialog");
+      fireEvent.click(within(dialog).getByRole("button", { name: "Undo win" }));
+      expect(handlers.onUndoWin).toHaveBeenCalledTimes(1);
+      expect(handlers.onUndoWin).toHaveBeenCalledWith(1);
+      expect(handlers.onUndoLoss).not.toHaveBeenCalled();
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    });
+
+    it("opens a confirmation for a loss and confirms with onUndoLoss", () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      fireEvent.click(screen.getByLabelText("Undo loss"));
+      const dialog = screen.getByRole("alertdialog", { name: "Undo last loss?" });
+      expect(dialog).toHaveTextContent("most recent loss logged with Trapper");
+      fireEvent.click(within(dialog).getByRole("button", { name: "Undo loss" }));
+      expect(handlers.onUndoLoss).toHaveBeenCalledWith(1);
+      expect(handlers.onUndoWin).not.toHaveBeenCalled();
+    });
+
+    it("cancel keeps the match", () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      fireEvent.click(screen.getByLabelText("Undo win"));
+      fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+      expect(handlers.onUndoWin).not.toHaveBeenCalled();
+      expect(handlers.onUndoLoss).not.toHaveBeenCalled();
+    });
+
+    it("escape keeps the match", async () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      fireEvent.click(screen.getByLabelText("Undo win"));
+      await userEvent.keyboard("{Escape}");
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+      expect(handlers.onUndoWin).not.toHaveBeenCalled();
+    });
+
+    it("confirming twice fires the handler once", () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      fireEvent.click(screen.getByLabelText("Undo win"));
+      const confirm = within(screen.getByRole("alertdialog")).getByRole("button", {
+        name: "Undo win",
+      });
+      fireEvent.click(confirm);
+      fireEvent.click(confirm);
+      expect(handlers.onUndoWin).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not open in a read-only season", () => {
+      render(<KillerCard killer={killer} {...handlers} readOnly />);
+      fireEvent.click(screen.getByLabelText("Undo win"));
+      fireEvent.click(screen.getByLabelText("Undo loss"));
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+      expect(handlers.onUndoWin).not.toHaveBeenCalled();
+      expect(handlers.onUndoLoss).not.toHaveBeenCalled();
+    });
+
+    it("disables Undo win when there are no wins", () => {
+      render(<KillerCard killer={{ ...killer, wins: 0 }} {...handlers} />);
+      const undoWin = screen.getByLabelText("Undo win");
+      expect(undoWin).toBeDisabled();
+      fireEvent.click(undoWin);
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+      expect(screen.getByLabelText("Undo loss")).toBeEnabled();
+    });
+
+    it("disables Undo loss when there are no losses", () => {
+      render(<KillerCard killer={{ ...killer, losses: 0 }} {...handlers} />);
+      const undoLoss = screen.getByLabelText("Undo loss");
+      expect(undoLoss).toBeDisabled();
+      fireEvent.click(undoLoss);
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+      expect(screen.getByLabelText("Undo win")).toBeEnabled();
+    });
   });
 });
