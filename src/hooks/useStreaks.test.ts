@@ -36,6 +36,15 @@ describe("useStreaks", () => {
     expect(result.current.streaks).toEqual(fixture);
   });
 
+  it("fetches killer-perspective streaks instead of staying disabled", async () => {
+    mockFetch.mockResolvedValueOnce({ ok: true, json: async () => fixture });
+    const { Wrapper } = createQueryWrapper();
+    const { result } = renderHook(() => useStreaks("killer", "all"), { wrapper: Wrapper });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(mockFetch).toHaveBeenCalledWith("/api/stats/streaks?season=all&perspective=killer");
+    expect(result.current.streaks).toEqual(fixture);
+  });
+
   it("falls back to empty streaks when the response is not ok", async () => {
     mockFetch.mockResolvedValueOnce({
       ok: false,

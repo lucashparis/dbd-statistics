@@ -138,10 +138,9 @@ async function computePublicProfile(
   })) as PublicRow | null;
   if (!profile) return null;
 
-  // Killer perspective has no streaks — only the survivor side tracks runs.
   const [killers, streaks] = await Promise.all([
     getKillersForUser(userId, perspective, season).then((list) => list.map(computeStats)),
-    perspective === "survivor" ? getStreaksForUser(userId, season) : Promise.resolve(null),
+    getStreaksForUser(userId, season, perspective),
   ]);
 
   const wins = killers.reduce((s, k) => s + k.wins, 0);

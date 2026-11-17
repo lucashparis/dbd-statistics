@@ -54,7 +54,7 @@ describe("PublicProfileView", () => {
     const { rerender } = render(<PublicProfileView survivor={detail} />);
     expect(screen.queryByRole("group", { name: /play perspective/i })).not.toBeInTheDocument();
 
-    rerender(<PublicProfileView survivor={detail} killer={{ ...detail, streaks: null }} />);
+    rerender(<PublicProfileView survivor={detail} killer={{ ...detail, streaks: { global: { longestWin: 0, longestLoss: 0 }, perKiller: {} } }} />);
     expect(screen.getByRole("group", { name: /play perspective/i })).toBeInTheDocument();
   });
 });

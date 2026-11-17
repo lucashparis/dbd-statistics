@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { getStreaksForUser } from "@/lib/streak";
-import { parseSeason } from "@/lib/api";
+import { parsePerspective, parseSeason } from "@/lib/api";
 
 export async function GET(req: Request) {
   const session = await auth();
@@ -10,8 +10,10 @@ export async function GET(req: Request) {
   }
 
   try {
-    const season = parseSeason(new URL(req.url).searchParams.get("season"));
-    const payload = await getStreaksForUser(session.user.id, season);
+    const sp = new URL(req.url).searchParams;
+    const season = parseSeason(sp.get("season"));
+    const perspective = parsePerspective(sp.get("perspective"));
+    const payload = await getStreaksForUser(session.user.id, season, perspective);
     return NextResponse.json(payload);
   } catch (e) {
     console.error("streaks route failed", e);

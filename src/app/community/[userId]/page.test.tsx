@@ -56,7 +56,7 @@ describe("CommunityProfilePage", () => {
     // survivor + killer perspectives are fetched in parallel.
     vi.mocked(getPublicProfile)
       .mockResolvedValueOnce(detail)
-      .mockResolvedValueOnce({ ...detail, streaks: null });
+      .mockResolvedValueOnce({ ...detail, streaks: { global: { longestWin: 0, longestLoss: 0 }, perKiller: {} } });
     render(
       await CommunityProfilePage({
         params: Promise.resolve({ userId: "u1" }),
@@ -71,7 +71,7 @@ describe("CommunityProfilePage", () => {
   it("scopes both perspectives to the season in the URL", async () => {
     vi.mocked(getPublicProfile)
       .mockResolvedValueOnce(detail)
-      .mockResolvedValueOnce({ ...detail, streaks: null });
+      .mockResolvedValueOnce({ ...detail, streaks: { global: { longestWin: 0, longestLoss: 0 }, perKiller: {} } });
     render(
       await CommunityProfilePage({
         params: Promise.resolve({ userId: "u1" }),
@@ -85,7 +85,7 @@ describe("CommunityProfilePage", () => {
   it("defaults to the current season when the URL carries no season", async () => {
     vi.mocked(getPublicProfile)
       .mockResolvedValueOnce(detail)
-      .mockResolvedValueOnce({ ...detail, streaks: null });
+      .mockResolvedValueOnce({ ...detail, streaks: { global: { longestWin: 0, longestLoss: 0 }, perKiller: {} } });
     render(
       await CommunityProfilePage({
         params: Promise.resolve({ userId: "u1" }),

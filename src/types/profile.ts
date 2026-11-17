@@ -58,8 +58,7 @@ export interface PublicProfileSummary {
 
 export interface PublicProfileDetail extends PublicProfileSummary {
   killers: KillerStats[];
-  // Killer perspective has no streaks — null when the detail is killer-scoped.
-  streaks: StreaksData | null;
+  streaks: StreaksData;
 }
 
 export interface CommunityPage {

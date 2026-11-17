@@ -129,6 +129,24 @@ describe("computeStreaksForUser", () => {
   });
 });
 
+describe("computeStreaksForUser perspective", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("derives killer-mode runs from killer matches only", async () => {
+    vi.mocked(prisma.match.findMany).mockResolvedValueOnce([
+      { killerId: 1, result: "win" },
+      { killerId: 2, result: "win" },
+      { killerId: 1, result: "win" },
+      { killerId: 1, result: "loss" },
+    ] as never);
+    const result = await computeStreaksForUser("u1", "all", "killer");
+    expect(result.global).toEqual({ longestWin: 3, longestLoss: 1 });
+    expect(vi.mocked(prisma.match.findMany)).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { userId: "u1", perspective: "killer" } })
+    );
+  });
+});
+
 describe("computeStreaksForUser season scoping", () => {
   beforeEach(() => vi.clearAllMocks());
 

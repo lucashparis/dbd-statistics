@@ -43,7 +43,7 @@ export async function PATCH(
     });
     if (lastLoss) {
       await prisma.match.delete({ where: { id: lastLoss.id } });
-      if (perspective === "survivor") revalidateTag(`streaks:${userId}`, "max");
+      revalidateTag(`streaks:${userId}`, "max");
       revalidateTag("community", "max");
     }
 

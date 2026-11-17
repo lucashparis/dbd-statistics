@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { serializeTeam } from "@/lib/teams";
 import { computeStreaks } from "@/lib/utils";
 import { seasonKey, seasonWhere, type SeasonSelection } from "@/lib/seasons";
-import type { MatchResult, StreaksData } from "@/types/killer";
+import type { MatchResult, Perspective, StreaksData } from "@/types/killer";
 import type { TeamStreak } from "@/types/team";
 
 export interface StreakAction {
@@ -159,11 +159,11 @@ export async function getTeamStreaks(
 // in chronological order. Shared by /api/stats/streaks and the public profile.
 export async function computeStreaksForUser(
   userId: string,
-  season: SeasonSelection = "all"
+  season: SeasonSelection = "all",
+  perspective: Perspective = "survivor"
 ): Promise<StreaksData> {
-  // Streaks are a survivor-only concept — killer matches never contribute.
   const matches = await prisma.match.findMany({
-    where: { userId, perspective: "survivor", ...seasonWhere(season) },
+    where: { userId, perspective, ...seasonWhere(season) },
     orderBy: { createdAt: "asc" },
     select: { killerId: true, result: true },
   });
@@ -192,11 +192,12 @@ const STREAKS_TTL_SECONDS = 60;
 
 export function getStreaksForUser(
   userId: string,
-  season: SeasonSelection = "all"
+  season: SeasonSelection = "all",
+  perspective: Perspective = "survivor"
 ): Promise<StreaksData> {
   return unstable_cache(
-    () => computeStreaksForUser(userId, season),
-    ["streaks", userId, seasonKey(season)],
+    () => computeStreaksForUser(userId, season, perspective),
+    ["streaks", userId, perspective, seasonKey(season)],
     { tags: [`streaks:${userId}`], revalidate: STREAKS_TTL_SECONDS }
   )();
 }

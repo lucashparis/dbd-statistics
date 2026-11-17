@@ -32,8 +32,11 @@ const killerRow = {
   updatedAt: new Date(),
 };
 
-function req(season?: string) {
-  const qs = season ? `?season=${season}` : "";
+function req(season?: string, perspective?: string) {
+  const params = new URLSearchParams();
+  if (season) params.set("season", season);
+  if (perspective) params.set("perspective", perspective);
+  const qs = params.size ? `?${params}` : "";
   return new Request(`http://localhost/api/killers/1/win${qs}`, { method: "PATCH" });
 }
 
@@ -77,6 +80,14 @@ describe("PATCH /api/killers/[id]/win", () => {
       })
     );
     expect(vi.mocked(revalidateTag)).toHaveBeenCalledWith("community", "max");
+  });
+
+  it("busts the streaks cache for a killer-perspective win too", async () => {
+    vi.mocked(prisma.killer.findUnique).mockResolvedValueOnce(killerRow);
+    vi.mocked(prisma.match.count).mockResolvedValueOnce(1).mockResolvedValueOnce(0);
+    const res = await PATCH(req("current", "killer"), { params: Promise.resolve({ id: "1" }) });
+    expect(res.status).toBe(200);
+    expect(vi.mocked(revalidateTag)).toHaveBeenCalledWith("streaks:u1", "max");
   });
 
   it("returns 404 when the killer does not exist (foreign-key violation)", async () => {

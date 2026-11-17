@@ -35,7 +35,7 @@ export async function PATCH(
     await prisma.match.create({
       data: { userId, killerId, result: "loss", teamId: null, perspective },
     });
-    if (perspective === "survivor") revalidateTag(`streaks:${userId}`, "max");
+    revalidateTag(`streaks:${userId}`, "max");
     revalidateTag("community", "max");
     const killer = await getKillerForUser(userId, killerId, perspective, season);
     return NextResponse.json(killer);

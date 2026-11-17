@@ -117,6 +117,20 @@ describe("getPublicProfile", () => {
     expect(detail?.streaks?.global.longestWin).toBe(4);
   });
 
+  it("carries the killer-perspective streaks for a killer-scoped detail", async () => {
+    vi.mocked(prisma.profile.findUnique).mockResolvedValueOnce(row("u1", "quiet") as never);
+    vi.mocked(getKillersForUser).mockResolvedValueOnce([]);
+    vi.mocked(getStreaksForUser).mockResolvedValueOnce({
+      global: { longestWin: 5, longestLoss: 2 },
+      perKiller: {},
+    });
+
+    const detail = await getPublicProfile("u1", "killer");
+
+    expect(getStreaksForUser).toHaveBeenCalledWith("u1", "all", "killer");
+    expect(detail?.streaks?.global).toEqual({ longestWin: 5, longestLoss: 2 });
+  });
+
   it("degrades to null when the database fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(prisma.profile.findUnique).mockRejectedValueOnce(new Error("db down"));

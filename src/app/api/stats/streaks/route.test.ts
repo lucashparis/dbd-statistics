@@ -16,8 +16,11 @@ vi.mock("@/lib/prisma", () => ({
 const SESSION: Session = { user: { id: "u1" }, expires: "2999-01-01T00:00:00.000Z" };
 const authMock = vi.mocked(auth as unknown as () => Promise<Session | null>);
 
-function req(season?: string) {
-  const qs = season ? `?season=${season}` : "";
+function req(season?: string, perspective?: string) {
+  const params = new URLSearchParams();
+  if (season) params.set("season", season);
+  if (perspective) params.set("perspective", perspective);
+  const qs = params.size ? `?${params}` : "";
   return new Request(`http://localhost/api/stats/streaks${qs}`);
 }
 
@@ -45,6 +48,19 @@ describe("GET /api/stats/streaks", () => {
     const body = await res.json();
     expect(body.global).toEqual({ longestWin: 0, longestLoss: 0 });
     expect(body.perKiller).toEqual({});
+  });
+
+  it("scopes the query to killer matches when perspective=killer", async () => {
+    vi.mocked(prisma.match.findMany).mockResolvedValueOnce([
+      { ...match(1, "win"), perspective: "killer" as const },
+      { ...match(1, "win"), perspective: "killer" as const },
+    ]);
+    const res = await GET(req("all", "killer"));
+    expect(res.status).toBe(200);
+    expect((await res.json()).global).toEqual({ longestWin: 2, longestLoss: 0 });
+    expect(vi.mocked(prisma.match.findMany)).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { userId: "u1", perspective: "killer" } })
+    );
   });
 
   it("computes the global streak across all matches in chronological order", async () => {
