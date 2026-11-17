@@ -20,6 +20,8 @@ interface ActionButtonsProps {
   // A match logged now always lands in the current season, so a past window
   // cannot accept writes.
   readOnly?: boolean;
+  canUndoWin?: boolean;
+  canUndoLoss?: boolean;
 }
 
 export function ActionButtons({
@@ -33,6 +35,8 @@ export function ActionButtons({
   onUndoWin,
   onUndoLoss,
   readOnly = false,
+  canUndoWin = true,
+  canUndoLoss = true,
 }: ActionButtonsProps) {
   const hint = readOnly ? READ_ONLY_SEASON_HINT : undefined;
 
@@ -68,7 +72,7 @@ export function ActionButtons({
         <Button
           variant="ghost"
           loading={loadingUndoWin}
-          disabled={readOnly}
+          disabled={readOnly || !canUndoWin}
           title={hint}
           onClick={() => onUndoWin(killerId)}
           className="flex-1 py-1 text-xs text-emerald-600 hover:text-emerald-400"
@@ -80,7 +84,7 @@ export function ActionButtons({
         <Button
           variant="ghost"
           loading={loadingUndoLoss}
-          disabled={readOnly}
+          disabled={readOnly || !canUndoLoss}
           title={hint}
           onClick={() => onUndoLoss(killerId)}
           className="flex-1 py-1 text-xs text-blood/70 hover:text-blood"
