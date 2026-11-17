@@ -23,7 +23,7 @@ Hoje "Undo Win" e "Undo Loss" no grid de killers apagam uma partida no primeiro 
 - [ActionButtons.tsx:67-92](../../../src/components/molecules/ActionButtons.tsx) — dois botões ghost que chamam `onUndoWin(killerId)` / `onUndoLoss(killerId)` direto; desabilitados quando `readOnly` (temporada passada).
 - [KillerCard.tsx:79-90](../../../src/components/organisms/KillerCard.tsx) — repassa `onUndoWin`/`onUndoLoss` ao `ActionButtons`; tem `killer.name`, `wins`, `losses`.
 - `useKillers` — undo é mutation otimista com rollback; erro vira toast; usuário banido recebe o toast de ban.
-- Rota `PATCH /api/killers/[id]/{win,loss}/undo` — apaga a última partida do resultado com `teamId: null` na janela da temporada. Se não houver, responde 200 e não faz nada. Partidas de crew/streak não são desfeitas por aqui.
+- Rota `PATCH /api/killers/[id]/{win,loss}/undo` — apaga a última partida do resultado com `teamId: null` na janela da temporada. Se não houver, responde 200 e não faz nada. O filtro é só `teamId: null`: partidas do streak legado ficam de fora, **mas as projeções de partidas de crew (`crewMatchId` preenchido, sem `teamId`) entram** e podem ser apagadas por aqui (corrigido após a revisão final; a primeira versão desta spec dizia o contrário).
 - `@radix-ui/react-dialog` já é dependência; [ProfileDialog.tsx](../../../src/components/organisms/ProfileDialog.tsx) é o único dialog e dá o estilo do overlay/conteúdo.
 
 ## Abordagens consideradas
@@ -47,9 +47,11 @@ Hoje "Undo Win" e "Undo Loss" no grid de killers apagam uma partida no primeiro 
 
 **Texto (UI em inglês):**
 - Título: `Undo last win?` / `Undo last loss?`
-- Descrição: `This removes your most recent {win|loss} logged with {killer.name} in the selected period. Matches from a crew or streak aren't affected.`
+- Descrição: `This removes your most recent {win|loss} logged with {killer.name} in the selected period.` (sem promessa sobre crew/streak, pelo motivo acima)
 - Botões: `Cancel` e `Undo win` / `Undo loss`.
-- O modal **não** mostra "antes → depois" da contagem: os contadores do card incluem partidas de crew/streak que o undo não alcança, então o número poderia estar errado.
+- O modal **não** mostra "antes → depois" da contagem: os contadores do card incluem partidas de crew/streak, e o undo apaga a mais recente lançada, que pode ser uma projeção de crew; o número poderia estar errado.
+- Ao fechar sem confirmar (Cancel/Esc), o foco volta ao botão que abriu o modal (`onCloseAutoFocus` repassado pelo `ConfirmDialog`). Após confirmar, o botão fica em loading/desabilitado e o foco não é movido para outro controle (evita parar sobre o botão Win).
+- Texto de descrição do modal em `text-gray-300` (contraste ≥ 4.5:1, regra do CLAUDE.md).
 
 **Casos de borda:**
 - `readOnly` (temporada passada): botões já desabilitados, o modal nunca abre.

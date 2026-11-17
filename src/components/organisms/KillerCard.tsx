@@ -40,6 +40,17 @@ export function KillerCard({
 }: KillerCardProps) {
   const [pendingUndo, setPendingUndo] = React.useState<UndoKind | null>(null);
   const undoKind = pendingUndo ?? "win";
+  const openerRef = React.useRef<HTMLElement | null>(null);
+
+  function requestUndo(kind: UndoKind) {
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPendingUndo(kind);
+  }
+
+  function restoreFocus(event: Event) {
+    event.preventDefault();
+    openerRef.current?.focus();
+  }
 
   function confirmUndo() {
     if (pendingUndo === "win") onUndoWin(killer.id);
@@ -95,8 +106,8 @@ export function KillerCard({
           loadingUndoLoss={loadingUndoLoss}
           onWin={onWin}
           onLoss={onLoss}
-          onUndoWin={() => setPendingUndo("win")}
-          onUndoLoss={() => setPendingUndo("loss")}
+          onUndoWin={() => requestUndo("win")}
+          onUndoLoss={() => requestUndo("loss")}
           canUndoWin={killer.wins > 0}
           canUndoLoss={killer.losses > 0}
           readOnly={readOnly}
@@ -107,9 +118,10 @@ export function KillerCard({
         open={pendingUndo !== null}
         onOpenChange={(open) => !open && setPendingUndo(null)}
         title={`Undo last ${undoKind}?`}
-        description={`This removes your most recent ${undoKind} logged with ${killer.name} in the selected period. Matches from a crew or streak aren't affected.`}
+        description={`This removes your most recent ${undoKind} logged with ${killer.name} in the selected period.`}
         confirmLabel={`Undo ${undoKind}`}
         onConfirm={confirmUndo}
+        onCloseAutoFocus={restoreFocus}
       />
     </article>
   );

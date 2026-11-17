@@ -6,7 +6,7 @@ const ENTRIES: ChangelogEntry[] = [
     feature: "Undo confirmation",
     date: "2026-11-16",
     description:
-      "Undoing a win or a loss now asks for confirmation first, so a stray tap no longer removes a match. The undo button is also disabled when there is nothing to undo. Matches from crews and streaks are not affected.",
+      "Undoing a win or a loss now asks for confirmation first, so a stray tap no longer removes a match. The undo button is also disabled when there is nothing to undo.",
     requestedBy: "Community",
   },
   {

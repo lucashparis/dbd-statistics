@@ -174,5 +174,25 @@ describe("KillerCard", () => {
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
       expect(screen.getByLabelText("Undo win")).toBeEnabled();
     });
+
+    it("does not promise that crew matches are protected from the undo", () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      fireEvent.click(screen.getByLabelText("Undo win"));
+      expect(screen.getByRole("alertdialog")).not.toHaveTextContent(/crew/i);
+    });
+
+    it("returns focus to the undo button after cancelling", async () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      await userEvent.click(screen.getByLabelText("Undo win"));
+      await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+      expect(screen.getByLabelText("Undo win")).toHaveFocus();
+    });
+
+    it("returns focus to the undo button after escape", async () => {
+      render(<KillerCard killer={killer} {...handlers} />);
+      await userEvent.click(screen.getByLabelText("Undo loss"));
+      await userEvent.keyboard("{Escape}");
+      expect(screen.getByLabelText("Undo loss")).toHaveFocus();
+    });
   });
 });

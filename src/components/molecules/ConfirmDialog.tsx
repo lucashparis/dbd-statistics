@@ -11,6 +11,7 @@ interface ConfirmDialogProps {
   description: string;
   confirmLabel: string;
   onConfirm: () => void;
+  onCloseAutoFocus?: (event: Event) => void;
 }
 
 export function ConfirmDialog({
@@ -20,6 +21,7 @@ export function ConfirmDialog({
   description,
   confirmLabel,
   onConfirm,
+  onCloseAutoFocus,
 }: ConfirmDialogProps) {
   function handleConfirm() {
     onConfirm();
@@ -32,12 +34,13 @@ export function ConfirmDialog({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" />
         <Dialog.Content
           role="alertdialog"
+          onCloseAutoFocus={onCloseAutoFocus}
           className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-lg border border-subtle bg-surface p-6 shadow-2xl shadow-black/60"
         >
           <Dialog.Title className="mb-1 font-display text-lg font-bold uppercase tracking-widest text-white">
             {title}
           </Dialog.Title>
-          <Dialog.Description className="mb-5 text-xs text-muted">
+          <Dialog.Description className="mb-5 text-xs text-gray-300">
             {description}
           </Dialog.Description>
           <div className="flex justify-end gap-2">

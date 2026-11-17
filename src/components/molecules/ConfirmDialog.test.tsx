@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ConfirmDialog } from "@/components/molecules/ConfirmDialog";
 
@@ -54,6 +54,40 @@ describe("ConfirmDialog", () => {
     await userEvent.keyboard("{Escape}");
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(onConfirm).not.toHaveBeenCalled();
+  });
+
+  it("renders the description with readable contrast", () => {
+    setup();
+    const description = screen.getByText("This removes your most recent win.");
+    expect(description.className).toContain("text-gray-300");
+    expect(description.className).not.toContain("text-muted");
+  });
+
+  it("lets the parent take over focus when the dialog closes", async () => {
+    const onCloseAutoFocus = vi.fn((event: Event) => event.preventDefault());
+    const { rerender } = render(
+      <ConfirmDialog
+        open
+        onOpenChange={onOpenChange}
+        title="Undo last win?"
+        description="This removes your most recent win."
+        confirmLabel="Undo win"
+        onConfirm={onConfirm}
+        onCloseAutoFocus={onCloseAutoFocus}
+      />
+    );
+    rerender(
+      <ConfirmDialog
+        open={false}
+        onOpenChange={onOpenChange}
+        title="Undo last win?"
+        description="This removes your most recent win."
+        confirmLabel="Undo win"
+        onConfirm={onConfirm}
+        onCloseAutoFocus={onCloseAutoFocus}
+      />
+    );
+    await waitFor(() => expect(onCloseAutoFocus).toHaveBeenCalledTimes(1));
   });
 
   it("focuses Cancel first", () => {
