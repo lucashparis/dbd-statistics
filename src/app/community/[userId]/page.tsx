@@ -38,7 +38,7 @@ export default async function CommunityProfilePage({
       <main className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6 sm:px-6">
         <Link
           href="/dashboard"
-          className="mb-6 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted transition-colors hover:text-blood"
+          className="mb-6 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted transition-colors hover:text-blood-light"
         >
           <ArrowLeft size={14} aria-hidden />
           Back

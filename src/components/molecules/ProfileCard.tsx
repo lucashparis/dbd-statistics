@@ -30,7 +30,7 @@ function CardBody({ profile, preloadAvatar }: { profile: PublicProfileSummary; p
           <p className="truncate font-display text-lg font-semibold text-white">{displayName}</p>
           <p className="truncate text-xs text-muted">@{profile.nick}</p>
           {profile.mainKiller && (
-            <p className="mt-0.5 truncate text-[11px] uppercase tracking-wide text-blood">
+            <p className="mt-0.5 truncate text-[11px] uppercase tracking-wide text-blood-light">
               {profile.mainKiller.name}
             </p>
           )}
@@ -53,16 +53,11 @@ function CardBody({ profile, preloadAvatar }: { profile: PublicProfileSummary; p
 const cardClasses = "card-dark card-hover block w-full p-5 text-left";
 
 export function ProfileCard({ profile, variant, className, preloadAvatar = false }: ProfileCardProps) {
-  const displayName = profile.name?.trim() || profile.nick;
-
   if (variant === "internal") {
     return (
-      <Link
-        href={`/community/${profile.userId}`}
-        aria-label={`View ${displayName}'s statistics`}
-        className={cn(cardClasses, className)}
-      >
+      <Link href={`/community/${profile.userId}`} className={cn(cardClasses, className)}>
         <CardBody profile={profile} preloadAvatar={preloadAvatar} />
+        <span className="sr-only">View statistics</span>
       </Link>
     );
   }
@@ -73,10 +68,10 @@ export function ProfileCard({ profile, variant, className, preloadAvatar = false
         href={profile.channelUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Open ${displayName}'s channel`}
         className={cn(cardClasses, className)}
       >
         <CardBody profile={profile} preloadAvatar={preloadAvatar} />
+        <span className="sr-only">Open channel in a new tab</span>
       </a>
     );
   }

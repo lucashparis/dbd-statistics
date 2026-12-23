@@ -27,7 +27,6 @@ export function SeasonSelect({ className }: { className?: string }) {
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          aria-label="Season"
           className={cn(
             "inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-surface-2 px-2 py-1.5 text-sm font-medium text-white",
             "cursor-pointer transition-colors hover:border-blood/40 hover:bg-surface-3",
@@ -36,6 +35,7 @@ export function SeasonSelect({ className }: { className?: string }) {
           )}
         >
           <CalendarRange size={15} className="shrink-0 text-muted" aria-hidden />
+          <span className="sr-only">Season: </span>
           <span className="hidden sm:inline">{active.label}</span>
           <span className="sm:hidden">{active.short}</span>
           <ChevronDown size={14} className="shrink-0 text-muted" aria-hidden />
@@ -60,7 +60,7 @@ export function SeasonSelect({ className }: { className?: string }) {
               >
                 {option.label}
                 {option.value === active.value && (
-                  <Check size={14} className="shrink-0 text-blood" aria-hidden />
+                  <Check size={14} className="shrink-0 text-blood-light" aria-hidden />
                 )}
               </DropdownMenu.RadioItem>
             ))}

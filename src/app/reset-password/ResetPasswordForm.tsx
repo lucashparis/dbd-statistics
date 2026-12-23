@@ -65,7 +65,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         <p className="text-sm text-muted">This reset link is invalid or has expired.</p>
         <Link
           href="/forgot-password"
-          className="text-sm text-blood transition-colors hover:text-blood-dark"
+          className="text-sm text-blood-light underline underline-offset-4 transition-colors hover:text-white"
         >
           Request a new link
         </Link>

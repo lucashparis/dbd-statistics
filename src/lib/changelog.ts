@@ -2,6 +2,14 @@ import type { ChangelogEntry } from "@/types/changelog";
 
 const ENTRIES: ChangelogEntry[] = [
   {
+    id: "readable-red-text",
+    feature: "Easier-to-read red text",
+    date: "2026-12-23",
+    description:
+      "Small red text (losses, badges, nicknames, error messages and links) now uses a brighter red that is easier to read on the dark background. Links on the sign-in pages are underlined, and screen readers now announce each community card with the name and stats you see on it.",
+    requestedBy: "Community",
+  },
+  {
     id: "undo-confirmation",
     feature: "Undo confirmation",
     date: "2026-11-16",

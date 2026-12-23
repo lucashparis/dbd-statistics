@@ -12,7 +12,7 @@ interface BadgeProps {
 const variantStyles: Record<BadgeVariant, string> = {
   default: "bg-surface-2 text-gray-300 border-subtle",
   success: "bg-emerald-900/40 text-emerald-400 border-emerald-800/50",
-  danger: "bg-blood/10 text-blood border-blood/30",
+  danger: "bg-blood/10 text-blood-light border-blood/30",
   muted: "bg-surface text-muted border-subtle",
 };
 

@@ -44,8 +44,8 @@ describe("CommunityCarousel", () => {
 
   it("renders a card per profile with navigation controls", () => {
     render(<CommunityCarousel profiles={[summary("a"), summary("b")]} />);
-    expect(screen.getByRole("link", { name: /open a's channel/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /open b's channel/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^a\b.*open channel in a new tab$/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^b\b.*open channel in a new tab$/i })).toBeInTheDocument();
     expect(screen.getByLabelText("Previous members")).toBeInTheDocument();
     expect(screen.getByLabelText("Next members")).toBeInTheDocument();
   });

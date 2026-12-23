@@ -28,7 +28,7 @@ export function ChangelogEntryCard({ entry }: ChangelogEntryCardProps) {
           {entry.requestedByUserId ? (
             <Link
               href={`/community/${entry.requestedByUserId}`}
-              className="rounded text-gray-300 underline-offset-2 transition-colors hover:text-blood hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/60"
+              className="rounded text-gray-300 underline-offset-2 transition-colors hover:text-blood-light hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/60"
             >
               {entry.requestedBy}
             </Link>

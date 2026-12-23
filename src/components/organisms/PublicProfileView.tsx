@@ -33,7 +33,7 @@ export function PublicProfileView({ survivor, killer }: PublicProfileViewProps) 
           <h1 className="truncate font-display text-2xl font-bold text-white">{displayName}</h1>
           <p className="text-sm text-muted">@{active.nick}</p>
           {active.mainKiller && (
-            <p className="mt-1 text-xs uppercase tracking-widest text-blood">
+            <p className="mt-1 text-xs uppercase tracking-widest text-blood-light">
               Main · {active.mainKiller.name}
             </p>
           )}

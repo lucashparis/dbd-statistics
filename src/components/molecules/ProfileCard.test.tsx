@@ -27,15 +27,25 @@ const base: PublicProfileSummary = {
 describe("ProfileCard", () => {
   it("links to the internal profile page in the internal variant", () => {
     render(<ProfileCard profile={base} variant="internal" />);
-    const link = screen.getByRole("link", { name: /view lucas's statistics/i });
+    const link = screen.getByRole("link", { name: /^lucas\b.*view statistics$/i });
     expect(link).toHaveAttribute("href", "/community/u1");
   });
 
   it("links out to the channel in the channel variant", () => {
     render(<ProfileCard profile={base} variant="channel" />);
-    const link = screen.getByRole("link", { name: /open lucas's channel/i });
+    const link = screen.getByRole("link", { name: /^lucas\b.*open channel in a new tab$/i });
     expect(link).toHaveAttribute("href", "https://twitch.tv/x");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("names each link variant with its visible text, not an overriding aria-label", () => {
+    const { rerender } = render(<ProfileCard profile={base} variant="channel" />);
+    expect(screen.getByRole("link")).not.toHaveAttribute("aria-label");
+    expect(screen.getByRole("link")).toHaveAccessibleName(/lucas.*@dead.*trapper.*nea karlsson/i);
+
+    rerender(<ProfileCard profile={base} variant="internal" />);
+    expect(screen.getByRole("link")).not.toHaveAttribute("aria-label");
+    expect(screen.getByRole("link")).toHaveAccessibleName(/lucas.*@dead.*trapper.*nea karlsson/i);
   });
 
   it("is not a link in the channel variant when there is no channel url", () => {
@@ -48,7 +58,7 @@ describe("ProfileCard", () => {
     render(<ProfileCard profile={{ ...base, name: null }} variant="internal" />);
     expect(screen.getByText("10")).toBeInTheDocument();
     expect(screen.getByText("60%")).toBeInTheDocument();
-    const link = screen.getByRole("link", { name: /view dead's statistics/i });
+    const link = screen.getByRole("link", { name: /^dead\b.*view statistics$/i });
     expect(link).toBeInTheDocument();
   });
 

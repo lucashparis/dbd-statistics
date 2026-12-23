@@ -15,7 +15,7 @@ describe("Badge", () => {
 
   it("applies danger variant class", () => {
     render(<Badge variant="danger">Loss</Badge>);
-    expect(screen.getByText("Loss").className).toContain("text-blood");
+    expect(screen.getByText("Loss").className).toContain("text-blood-light");
   });
 
   it("applies muted variant class", () => {

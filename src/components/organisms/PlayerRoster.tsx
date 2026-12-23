@@ -71,7 +71,7 @@ export function PlayerRoster({ players, loading, saving, deletingId, onAdd, onDe
             <li key={p.id} className="flex items-center justify-between py-2.5">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium text-white">{p.name}</p>
-                <p className="truncate text-xs text-blood">{p.nick}</p>
+                <p className="truncate text-xs text-blood-light">{p.nick}</p>
               </div>
               <button
                 type="button"

@@ -183,12 +183,13 @@ Tailwind CSS v4 — configuration lives entirely in `src/app/globals.css` (no `t
 | Token | Value | Use |
 |-------|-------|-----|
 | `--color-blood` | `#DC143C` | Primary accent (wins, highlights) |
-| `--color-blood-dark` | `#a50e2c` | Hover state for blood accent |
+| `--color-blood-dark` | `#a50e2c` | Hover background for blood buttons — never text (≈2:1) |
+| `--color-blood-light` | `#FF5C77` | Blood accent for **small text** (≥4.5:1 on every surface and on `bg-blood/10–20` tints) |
 | `--color-void` | `#0A0A0A` | Page background |
 | `--color-surface` | `#1C1C1E` | Card background |
 | `--color-surface-2` | `#242426` | Elevated surface |
 | `--color-surface-3` | `#2c2c2e` | Further elevation |
-| `--color-muted` | `#636366` | Disabled / secondary text |
+| `--color-muted` | `#8e8e93` | Disabled / secondary text |
 | `--color-subtle` | `#3a3a3c` | Borders and dividers |
 
 **Custom utility classes:** `card-dark`, `card-hover`, `scrollbar-dark` — defined in `globals.css`.
@@ -198,7 +199,7 @@ Tailwind CSS v4 — configuration lives entirely in `src/app/globals.css` (no `t
 - Body → `Geist` (sans)
 - Mono → `JetBrains Mono`
 
-When adding styles: use the design tokens above, not raw hex values. Use `cn()` from `src/lib/utils.ts` when merging conditional classes.
+When adding styles: use the design tokens above, not raw hex values. `text-blood` (brand `#DC143C`) only clears 3:1 on the dark surfaces, so keep it for icons and large text (≥24px, or ≥18.66px bold); any smaller blood-coloured text — links, badges, labels, errors, hovers — uses `text-blood-light`. Links inside running text are underlined, not just coloured. Use `cn()` from `src/lib/utils.ts` when merging conditional classes.
 
 ---
 

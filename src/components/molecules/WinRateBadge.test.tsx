@@ -18,9 +18,9 @@ describe("WinRateBadge", () => {
     expect(screen.getByText("50%").className).toContain("text-amber-400");
   });
 
-  it("applies blood color class when winRate is below 40", () => {
+  it("applies the legible blood tint when winRate is below 40", () => {
     render(<WinRateBadge winRate={20} />);
-    expect(screen.getByText("20%").className).toContain("text-blood");
+    expect(screen.getByText("20%").className).toContain("text-blood-light");
   });
 
   it("renders the Win Rate label", () => {

@@ -19,7 +19,7 @@ function mockSeason(season: number | "all") {
 }
 
 function trigger() {
-  return screen.getByRole("button", { name: "Season" });
+  return screen.getByRole("button", { name: /^season:/i });
 }
 
 async function open() {
@@ -35,6 +35,12 @@ describe("SeasonSelect", () => {
   it("is a labelled trigger showing the active season", () => {
     render(<SeasonSelect />);
     expect(trigger()).toHaveTextContent("Season 1");
+  });
+
+  it("names the trigger with its visible text instead of overriding it", () => {
+    render(<SeasonSelect />);
+    expect(trigger()).not.toHaveAttribute("aria-label");
+    expect(trigger()).toHaveAccessibleName(/^season: season 1/i);
   });
 
   it("shows the all-time selection on the trigger", () => {

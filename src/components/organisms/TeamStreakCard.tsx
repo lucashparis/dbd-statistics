@@ -60,7 +60,7 @@ export function TeamStreakCard({
                     <span
                       className={cn(
                         "rounded-full px-2 py-0.5 text-[11px] font-medium",
-                        m.result === "win" ? "bg-blood/15 text-blood" : "bg-white/10 text-white/60"
+                        m.result === "win" ? "bg-blood/15 text-blood-light" : "bg-white/10 text-white/60"
                       )}
                     >
                       {m.result === "win" ? "Win" : "Loss"}
@@ -78,7 +78,7 @@ export function TeamStreakCard({
                               onDeleteMatch(m.id);
                             }}
                             disabled={deletingId === m.id}
-                            className="text-[11px] font-medium text-blood transition-colors hover:text-blood-dark disabled:opacity-50"
+                            className="text-[11px] font-medium text-blood-light transition-colors hover:text-white disabled:opacity-50"
                             aria-label={`Confirm removing match against ${m.killer.name}`}
                           >
                             Remove

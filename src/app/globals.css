@@ -28,6 +28,8 @@
 @theme {
   --color-blood: #DC143C;
   --color-blood-dark: #a50e2c;
+  /* Brand red is under 4.5:1 on the dark surfaces: small text uses this tint instead. */
+  --color-blood-light: #FF5C77;
   --color-blood-glow: rgba(220, 20, 60, 0.4);
   --color-void: #0A0A0A;
   --color-surface: #1C1C1E;
@@ -127,10 +129,6 @@
 
   .font-display {
     font-family: var(--font-display);
-  }
-
-  .text-blood {
-    color: var(--color-blood);
   }
 
   .bg-surface {

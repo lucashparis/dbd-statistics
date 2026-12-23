@@ -26,7 +26,7 @@ function RowStat({
         active ? "bg-blood/15" : "bg-surface-2"
       )}
     >
-      <p className={cn("truncate font-display text-base font-bold", active ? "text-blood" : "text-white")}>
+      <p className={cn("truncate font-display text-base font-bold", active ? "text-blood-light" : "text-white")}>
         {value}
       </p>
       <p className="text-[10px] uppercase tracking-widest text-muted">{label}</p>
@@ -40,7 +40,6 @@ export function RankRow({ entry, metric, isMe = false }: RankRowProps) {
   return (
     <Link
       href={`/community/${entry.userId}`}
-      aria-label={`View ${displayName}'s statistics`}
       className={cn(
         "card-dark card-hover flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4",
         isMe && "border-blood/60 ring-1 ring-blood/40"
@@ -62,7 +61,7 @@ export function RankRow({ entry, metric, isMe = false }: RankRowProps) {
           </div>
           <p className="truncate text-xs text-muted">@{entry.nick}</p>
           {entry.mainKiller && (
-            <p className="mt-0.5 truncate text-[11px] uppercase tracking-wide text-blood">
+            <p className="mt-0.5 truncate text-[11px] uppercase tracking-wide text-blood-light">
               {entry.mainKiller.name}
             </p>
           )}
@@ -73,6 +72,7 @@ export function RankRow({ entry, metric, isMe = false }: RankRowProps) {
         <RowStat label="Wins" value={entry.stats.wins} active={metric === "wins"} />
         <RowStat label="Win rate" value={`${entry.stats.winRate}%`} active={metric === "winRate"} />
       </div>
+      <span className="sr-only">View statistics</span>
     </Link>
   );
 }
