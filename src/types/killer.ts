@@ -17,8 +17,6 @@ export interface KillerStats extends Killer {
   winRate: number;
 }
 
-export type KillerUpdateAction = "win" | "loss";
-
 export type MatchResult = Result;
 
 export interface Match {

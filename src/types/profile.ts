@@ -12,7 +12,7 @@ export function rankThreshold(season: "all" | number): number {
   return season === "all" ? RANK_MIN_MATCHES : SEASON_RANK_MIN_MATCHES;
 }
 
-export interface KillerRef {
+interface KillerRef {
   id: number;
   name: string;
   imageUrl: string;

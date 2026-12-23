@@ -74,7 +74,6 @@ describe("PUT /api/profile", () => {
     vi.clearAllMocks();
     vi.mocked(getSessionUserId).mockResolvedValue("u1");
     vi.mocked(prisma.$transaction).mockImplementation(
-      // run the callback against the mocked prisma client
       (async (cb: (tx: typeof prisma) => unknown) => cb(prisma)) as never
     );
   });

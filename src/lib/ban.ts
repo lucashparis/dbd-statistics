@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { BAN_CODE, BAN_DESCRIPTION, BAN_TITLE } from "@/lib/ban-message";
 import type { BanView } from "@/types/ban";
 
-// A ban is active while it has not been lifted. History rows keep `liftedAt`.
 const ACTIVE = { liftedAt: null } as const;
 
 export async function isBanned(userId: string): Promise<boolean> {

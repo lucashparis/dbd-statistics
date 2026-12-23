@@ -5,11 +5,6 @@ import { enforceRateLimit } from "@/lib/rate-limit";
 
 const { auth } = NextAuth(authConfig);
 
-// Next.js 16 "proxy" (formerly middleware).
-// - Protects /dashboard: unauthenticated requests are redirected to /login.
-// - Rate-limits write requests to /api (per user when signed in, else per IP).
-//   Reads (GET/HEAD) are not limited. Rate limiting is a no-op until the
-//   Upstash env is configured (see src/lib/rate-limit.ts).
 export const proxy = auth(async (req) => {
   const { pathname } = req.nextUrl;
 
