@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { describe, it, expect, beforeEach } from "vitest";
 import { KillersPieChart } from "./KillersPieChart";
 import type { KillerStats } from "@/types/killer";
@@ -45,6 +45,16 @@ describe("KillersPieChart", () => {
       <KillersPieChart killers={mockKillers} mode="appearances" />
     );
     expect(container.querySelector("svg")).toBeTruthy();
+  });
+
+  it("paints each slice with its palette colour", async () => {
+    const { container } = render(
+      <KillersPieChart killers={mockKillers} mode="appearances" />
+    );
+    await waitFor(() => {
+      const fills = [...container.querySelectorAll("path.recharts-sector")].map((p) => p.getAttribute("fill"));
+      expect(fills).toEqual(["var(--color-chart-1)", "var(--color-chart-2)"]);
+    });
   });
 
   it("renders empty state when no killers have matches", () => {
