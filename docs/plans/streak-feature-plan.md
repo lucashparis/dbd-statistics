@@ -11,7 +11,7 @@
 
 **Objetivos**
 - Login/cadastro funcionando; dados de jogo isolados por usuário; killers globais.
-- Dados atuais migrados para a conta padrão `user@example.com` sem inversão de números.
+- Dados atuais migrados para a conta padrão sem inversão de números.
 - `Match` como fonte única de win/loss; stats por killer computadas por usuário.
 - Cadastro de Players (name, nick) e montagem de Times (1–4 players, reutilizáveis).
 - Aba Streak: lançar partida (time + killer enfrentado + resultado), streak zera na derrota, com
@@ -258,7 +258,7 @@ enum StreakStatus { active ended }
 >   matches órfãos** → migração determinística e sem perda. A **fonte de verdade adotada é o contador
 >   (623)**, para preservar o que o usuário vê.
 
-1. Criar/`upsert` do **User padrão** `user@example.com` com `password = bcrypt(env.SEED_DEFAULT_PASSWORD ?? "changeme")`.
+1. Criar/`upsert` do **User padrão** com `password = bcrypt(env.SEED_DEFAULT_PASSWORD)`.
 2. **Atribuir as 462 `Match` existentes** ao `userId = defaultUser.id` (`teamId = null`, `streakRunId = null`,
    `result` mantido — sem inversão).
 3. **Reconciliar para o contador (idempotente):** para cada `(killer, result)`, garantir que a conta
