@@ -43,7 +43,6 @@ function RankingItem({
           fill
           className="object-cover object-top"
           sizes="36px"
-          unoptimized
         />
       </div>
 

@@ -8,6 +8,7 @@ interface ProfileCardProps {
   profile: PublicProfileSummary;
   variant: "channel" | "internal";
   className?: string;
+  preloadAvatar?: boolean;
 }
 
 function Stat({ label, value }: { label: string; value: number | string }) {
@@ -19,12 +20,12 @@ function Stat({ label, value }: { label: string; value: number | string }) {
   );
 }
 
-function CardBody({ profile }: { profile: PublicProfileSummary }) {
+function CardBody({ profile, preloadAvatar }: { profile: PublicProfileSummary; preloadAvatar: boolean }) {
   const displayName = profile.name?.trim() || profile.nick;
   return (
     <>
       <div className="flex items-center gap-3">
-        <Avatar imageUrl={profile.mainKiller?.imageUrl} label={displayName} size="lg" />
+        <Avatar imageUrl={profile.mainKiller?.imageUrl} label={displayName} size="lg" preload={preloadAvatar} />
         <div className="min-w-0">
           <p className="truncate font-display text-lg font-semibold text-white">{displayName}</p>
           <p className="truncate text-xs text-muted">@{profile.nick}</p>
@@ -51,7 +52,7 @@ function CardBody({ profile }: { profile: PublicProfileSummary }) {
 
 const cardClasses = "card-dark card-hover block w-full p-5 text-left";
 
-export function ProfileCard({ profile, variant, className }: ProfileCardProps) {
+export function ProfileCard({ profile, variant, className, preloadAvatar = false }: ProfileCardProps) {
   const displayName = profile.name?.trim() || profile.nick;
 
   if (variant === "internal") {
@@ -61,7 +62,7 @@ export function ProfileCard({ profile, variant, className }: ProfileCardProps) {
         aria-label={`View ${displayName}'s statistics`}
         className={cn(cardClasses, className)}
       >
-        <CardBody profile={profile} />
+        <CardBody profile={profile} preloadAvatar={preloadAvatar} />
       </Link>
     );
   }
@@ -75,14 +76,14 @@ export function ProfileCard({ profile, variant, className }: ProfileCardProps) {
         aria-label={`Open ${displayName}'s channel`}
         className={cn(cardClasses, className)}
       >
-        <CardBody profile={profile} />
+        <CardBody profile={profile} preloadAvatar={preloadAvatar} />
       </a>
     );
   }
 
   return (
     <div className={cn(cardClasses, "cursor-default", className)}>
-      <CardBody profile={profile} />
+      <CardBody profile={profile} preloadAvatar={preloadAvatar} />
     </div>
   );
 }

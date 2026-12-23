@@ -10,6 +10,7 @@ interface AvatarProps {
   label: string;
   size?: AvatarSize;
   className?: string;
+  preload?: boolean;
 }
 
 const sizeMap: Record<AvatarSize, { box: string; px: number; text: string; icon: number }> = {
@@ -18,7 +19,7 @@ const sizeMap: Record<AvatarSize, { box: string; px: number; text: string; icon:
   lg: { box: "h-20 w-20", px: 80, text: "text-2xl", icon: 32 },
 };
 
-export function Avatar({ imageUrl, label, size = "md", className }: AvatarProps) {
+export function Avatar({ imageUrl, label, size = "md", className, preload = false }: AvatarProps) {
   const s = sizeMap[size];
   const initial = label.trim().charAt(0).toUpperCase();
 
@@ -37,6 +38,7 @@ export function Avatar({ imageUrl, label, size = "md", className }: AvatarProps)
           fill
           className="object-cover object-top"
           sizes={`${s.px}px`}
+          preload={preload}
         />
       ) : initial ? (
         <span className={cn("font-display font-semibold text-muted", s.text)}>{initial}</span>

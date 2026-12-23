@@ -57,7 +57,6 @@ export function KillerDetailPanel({ killer, longestWinStreak = 0, longestLossStr
             fill
             className="object-cover object-top"
             sizes="(max-width: 640px) 100vw, 192px"
-            unoptimized
           />
         ) : (
           <div

@@ -21,7 +21,6 @@ export function ChartTooltip({ active, payload }: ChartTooltipProps) {
             fill
             className="object-cover object-top"
             sizes="28px"
-            unoptimized
           />
         </div>
       )}

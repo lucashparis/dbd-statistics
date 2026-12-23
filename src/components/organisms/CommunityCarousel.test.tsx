@@ -4,7 +4,9 @@ import { CommunityCarousel } from "@/components/organisms/CommunityCarousel";
 import type { PublicProfileSummary } from "@/types/profile";
 
 vi.mock("next/image", () => ({
-  default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
+  default: ({ src, alt, preload }: { src: string; alt: string; preload?: boolean }) => (
+    <img src={src} alt={alt} data-preload={preload ? "true" : undefined} />
+  ),
 }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: { href: string; children: React.ReactNode }) => (
@@ -46,5 +48,15 @@ describe("CommunityCarousel", () => {
     expect(screen.getByRole("link", { name: /open b's channel/i })).toBeInTheDocument();
     expect(screen.getByLabelText("Previous members")).toBeInTheDocument();
     expect(screen.getByLabelText("Next members")).toBeInTheDocument();
+  });
+
+  it("preloads the avatars of the first four cards only", () => {
+    const profiles = ["a", "b", "c", "d", "e", "f"].map((id, i) => ({
+      ...summary(id),
+      mainKiller: { id: i, name: "Nurse", imageUrl: "/images/killers/nurse.webp" },
+    }));
+    render(<CommunityCarousel profiles={profiles} />);
+    const preloaded = screen.getAllByRole("img").map((img) => img.getAttribute("data-preload") === "true");
+    expect(preloaded).toEqual([true, true, true, true, false, false]);
   });
 });
