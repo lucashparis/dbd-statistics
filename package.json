@@ -2,6 +2,7 @@
   "name": "dbd-statistics",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
@@ -13,7 +14,8 @@
     "db:generate": "prisma generate",
     "admin:set": "tsx scripts/set-admin.ts",
     "matches:purge": "tsx scripts/purge-matches.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
