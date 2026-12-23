@@ -1,13 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  PieChart,
-  Pie,
-  Cell,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
+import { PieChart, Pie, Tooltip } from "recharts";
 import { ChartTooltip } from "@/components/molecules/ChartTooltip";
 import type { KillerStats } from "@/types/killer";
 
@@ -36,6 +30,8 @@ interface Slice {
   total: number;
   isOther?: boolean;
 }
+
+const CHART_HEIGHT = 280;
 
 function buildAppearances(killers: KillerStats[]): Slice[] {
   const ranked = killers
@@ -67,7 +63,7 @@ function buildAppearances(killers: KillerStats[]): Slice[] {
 }
 
 export function KillersPieChart({ killers, mode, selectedKiller }: KillersPieChartProps) {
-  const [containerWidth, setContainerWidth] = useState(600);
+  const [containerWidth, setContainerWidth] = useState(0);
 
   const containerRef = (node: HTMLDivElement | null) => {
     if (!node) return;
@@ -89,6 +85,7 @@ export function KillersPieChart({ killers, mode, selectedKiller }: KillersPieCha
   const colors = mode === "winloss" && selectedKiller
     ? ["var(--color-win)", "var(--color-blood)"]
     : data.map((d, i) => (d.isOther ? OTHER_COLOR : CATEGORICAL[i]));
+  const slices = data.map((d, i) => ({ ...d, fill: colors[i] }));
 
   if (data.length === 0 || data.every((d) => d.value === 0)) {
     return (
@@ -104,11 +101,11 @@ export function KillersPieChart({ killers, mode, selectedKiller }: KillersPieCha
 
   return (
     <div ref={containerRef}>
-      <div role="img" aria-label={chartLabel}>
-        <ResponsiveContainer width="100%" height={280}>
-          <PieChart>
+      <div role="img" aria-label={chartLabel} className="h-70">
+        {containerWidth > 0 && (
+          <PieChart width={containerWidth} height={CHART_HEIGHT}>
             <Pie
-              data={data}
+              data={slices}
               cx="50%"
               cy="50%"
               innerRadius={innerRadius}
@@ -116,18 +113,11 @@ export function KillersPieChart({ killers, mode, selectedKiller }: KillersPieCha
               paddingAngle={2}
               dataKey="value"
               stroke="none"
-            >
-              {data.map((entry, index) => (
-                <Cell
-                  key={entry.name}
-                  fill={colors[index]}
-                  opacity={0.9}
-                />
-              ))}
-            </Pie>
+              fillOpacity={0.9}
+            />
             <Tooltip content={<ChartTooltip />} />
           </PieChart>
-        </ResponsiveContainer>
+        )}
       </div>
 
       <ul className="flex flex-wrap justify-center gap-x-3 gap-y-1.5 pt-4">

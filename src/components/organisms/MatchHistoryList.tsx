@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ClipboardList, AlertTriangle } from "lucide-react";
+import { ClipboardList, TriangleExclamationPoint } from "lucide-react";
 import { MatchItem } from "@/components/molecules/MatchItem";
 import { MatchItemSkeleton } from "@/components/molecules/MatchItemSkeleton";
 import { Button } from "@/components/atoms/Button";
@@ -42,7 +42,7 @@ export function MatchHistoryList({
     return (
       <div className="space-y-4">
         <EmptyState
-          icon={AlertTriangle}
+          icon={TriangleExclamationPoint}
           title="Couldn't load history"
           description={error}
         />

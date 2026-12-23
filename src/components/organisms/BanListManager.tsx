@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Loader2, Search, ShieldBan, ShieldCheck } from "lucide-react";
+import { LoaderCircle, Search, ShieldBan, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/atoms/Avatar";
 import { Badge } from "@/components/atoms/Badge";
@@ -140,7 +140,7 @@ export function BanListManager({
             disabled={banning || !selected || reason.trim() === ""}
             className="flex w-full items-center justify-center gap-1.5 rounded-md bg-blood py-2.5 text-sm font-medium text-white transition-colors hover:bg-blood-dark disabled:opacity-50"
           >
-            {banning ? <Loader2 size={15} className="animate-spin" /> : <ShieldBan size={15} />}
+            {banning ? <LoaderCircle size={15} className="animate-spin" /> : <ShieldBan size={15} />}
             Ban player
           </button>
         </form>
@@ -179,7 +179,7 @@ export function BanListManager({
                   className="flex shrink-0 items-center gap-1.5 rounded-md border border-subtle px-2.5 py-1.5 text-xs text-muted transition-colors hover:border-emerald-600 hover:text-emerald-400 disabled:opacity-50"
                 >
                   {liftingId === b.id ? (
-                    <Loader2 size={12} className="animate-spin" />
+                    <LoaderCircle size={12} className="animate-spin" />
                   ) : (
                     <ShieldCheck size={12} />
                   )}

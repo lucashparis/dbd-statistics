@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Flame, Trophy, Activity, TrendingUp, ChevronDown, Users, Trash2, Loader2 } from "lucide-react";
+import { Flame, Trophy, Activity, TrendingUp, ChevronDown, Users, Trash2, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { TeamStreak } from "@/types/team";
 
@@ -101,7 +101,7 @@ export function TeamStreakCard({
                           aria-label={`Remove match against ${m.killer.name}`}
                         >
                           {deletingId === m.id ? (
-                            <Loader2 size={14} className="animate-spin" />
+                            <LoaderCircle size={14} className="animate-spin" />
                           ) : (
                             <Trash2 size={14} />
                           )}

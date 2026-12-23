@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Loader2, Plus, X, Search } from "lucide-react";
+import { LoaderCircle, Plus, X, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/atoms/Avatar";
 import { useInviteeSearch } from "@/hooks/useInviteeSearch";
@@ -170,7 +170,7 @@ export function CrewManager({ creating, onCreate }: CrewManagerProps) {
           disabled={creating || name.trim() === ""}
           className="flex w-full items-center justify-center gap-1.5 rounded-md bg-blood py-2.5 text-sm font-medium text-white transition-colors hover:bg-blood-dark disabled:opacity-50"
         >
-          {creating ? <Loader2 size={15} className="animate-spin" /> : null}
+          {creating ? <LoaderCircle size={15} className="animate-spin" /> : null}
           Create crew
         </button>
       </form>

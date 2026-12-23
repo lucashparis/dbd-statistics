@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Swords, Skull, Loader2 } from "lucide-react";
+import { Swords, Skull, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EntityAutocomplete } from "@/components/organisms/EntityAutocomplete";
 import { useAutocomplete } from "@/hooks/useAutocomplete";
@@ -121,7 +121,7 @@ export function CrewLaunchForm({
           disabled={launching || crewId === "" || killerId === ""}
           className="flex w-full items-center justify-center gap-1.5 rounded-md bg-blood py-2.5 text-sm font-medium text-white transition-colors hover:bg-blood-dark disabled:opacity-50"
         >
-          {launching ? <Loader2 size={15} className="animate-spin" /> : null}
+          {launching ? <LoaderCircle size={15} className="animate-spin" /> : null}
           Log match
         </button>
       </form>

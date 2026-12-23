@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Trophy, AlertTriangle, Search } from "lucide-react";
+import { Trophy, TriangleExclamationPoint, Search } from "lucide-react";
 import { useRank } from "@/hooks/useRank";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { RankMetricToggle } from "@/components/molecules/RankMetricToggle";
@@ -49,7 +49,7 @@ export function RankTabTemplate({ isActive, perspective = "survivor", season = "
   } else if (error) {
     body = (
       <div className="flex flex-col items-center gap-4">
-        <EmptyState icon={AlertTriangle} title="Could not load the rank" description={error} />
+        <EmptyState icon={TriangleExclamationPoint} title="Could not load the rank" description={error} />
         <Button variant="default" onClick={retry}>
           Try again
         </Button>
