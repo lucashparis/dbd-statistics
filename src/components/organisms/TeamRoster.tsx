@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Users, Trash2, Loader2, Plus } from "lucide-react";
+import { Users, Trash2, LoaderCircle, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Player, Team } from "@/types/team";
 
@@ -93,7 +93,7 @@ export function TeamRoster({ teams, players, loading, saving, deletingId, onCrea
             disabled={saving || !name.trim() || selected.length === 0}
             className="flex items-center gap-1.5 rounded-md bg-blood px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blood-dark disabled:opacity-50"
           >
-            {saving ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
+            {saving ? <LoaderCircle size={15} className="animate-spin" /> : <Plus size={15} />}
             Create team
           </button>
         </div>
@@ -132,7 +132,7 @@ export function TeamRoster({ teams, players, loading, saving, deletingId, onCrea
                   className="shrink-0 rounded-md p-2 text-muted transition-colors hover:text-blood disabled:opacity-50"
                 >
                   {deletingId === t.id ? (
-                    <Loader2 size={15} className="animate-spin" />
+                    <LoaderCircle size={15} className="animate-spin" />
                   ) : (
                     <Trash2 size={15} />
                   )}

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Bell, Check, X, Loader2 } from "lucide-react";
+import { Bell, Check, X, LoaderCircle } from "lucide-react";
 import { useInvites } from "@/hooks/useInvites";
 
 export function InviteBell() {
@@ -55,7 +55,7 @@ export function InviteBell() {
                         onClick={() => accept(invite.id)}
                         className="flex flex-1 items-center justify-center gap-1 rounded-md bg-blood py-1.5 text-xs font-medium text-white transition-colors hover:bg-blood-dark disabled:opacity-50"
                       >
-                        {busy ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} />}
+                        {busy ? <LoaderCircle size={13} className="animate-spin" /> : <Check size={13} />}
                         Accept
                       </button>
                       <button

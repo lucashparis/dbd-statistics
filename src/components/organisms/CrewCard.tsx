@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Flame, Trophy, Activity, TrendingUp, ChevronDown, Users, Trash2, Loader2, UserMinus } from "lucide-react";
+import { Flame, Trophy, Activity, TrendingUp, ChevronDown, Users, Trash2, LoaderCircle, UserMinus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/atoms/Avatar";
 import { Badge } from "@/components/atoms/Badge";
@@ -192,7 +192,7 @@ export function CrewCard({
                           aria-label={`Remove match against ${m.killer.name}`}
                         >
                           {deletingMatchId === m.id ? (
-                            <Loader2 size={14} className="animate-spin" />
+                            <LoaderCircle size={14} className="animate-spin" />
                           ) : (
                             <Trash2 size={14} />
                           )}

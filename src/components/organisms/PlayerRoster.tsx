@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { UserPlus, Trash2, Loader2 } from "lucide-react";
+import { UserPlus, Trash2, LoaderCircle } from "lucide-react";
 import type { Player } from "@/types/team";
 
 const inputClass =
@@ -56,7 +56,7 @@ export function PlayerRoster({ players, loading, saving, deletingId, onAdd, onDe
           disabled={saving || !name.trim() || !nick.trim()}
           className="flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-blood px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blood-dark disabled:opacity-50"
         >
-          {saving ? <Loader2 size={15} className="animate-spin" /> : <UserPlus size={15} />}
+          {saving ? <LoaderCircle size={15} className="animate-spin" /> : <UserPlus size={15} />}
           Add
         </button>
       </form>
@@ -81,7 +81,7 @@ export function PlayerRoster({ players, loading, saving, deletingId, onAdd, onDe
                 className="shrink-0 rounded-md p-2 text-muted transition-colors hover:text-blood disabled:opacity-50"
               >
                 {deletingId === p.id ? (
-                  <Loader2 size={15} className="animate-spin" />
+                  <LoaderCircle size={15} className="animate-spin" />
                 ) : (
                   <Trash2 size={15} />
                 )}

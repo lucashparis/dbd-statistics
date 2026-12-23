@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Users, AlertTriangle } from "lucide-react";
+import { Users, TriangleExclamationPoint } from "lucide-react";
 import { useCommunity } from "@/hooks/useCommunity";
 import { ProfileCard } from "@/components/molecules/ProfileCard";
 import { EmptyState } from "@/components/molecules/EmptyState";
@@ -31,7 +31,7 @@ export function CommunityTabTemplate({ isActive, perspective = "survivor", seaso
   if (error) {
     return (
       <div className="flex flex-col items-center gap-4">
-        <EmptyState icon={AlertTriangle} title="Could not load the community" description={error} />
+        <EmptyState icon={TriangleExclamationPoint} title="Could not load the community" description={error} />
         <Button variant="default" onClick={retry}>
           Try again
         </Button>
