@@ -216,7 +216,7 @@ When adding styles: use the design tokens above, not raw hex values. Use `cn()` 
 npm run dev      # start dev server (localhost:3000)
 npm run build    # prisma generate + next build
 npm run lint     # eslint . (Next 16 removed `next lint`)
-npm run test     # vitest run
+npm run test     # vitest run (via scripts/vitest.mjs)
 npm run typecheck # tsc --noEmit — part of the CI gate
 ```
 
@@ -245,7 +245,7 @@ UPSTASH_REDIS_REST_TOKEN="…"  # optional — pairs with the URL above
 
 ### Stack
 
-- **Vitest 5** — test runner (`npm run test`), `happy-dom` environment. jest-dom registers through `@testing-library/jest-dom/vitest` in `src/test/setup.ts`. Mock constructors (e.g. `ResizeObserver`) as a `class` — Vitest 4+ does not `new` arrow-function mocks. ⚠️ On Windows, run from a shell whose cwd has an **uppercase** drive letter (`C:\…`): with a lowercase `c:\` Vitest 5 loads its runner twice and every suite fails with "Cannot read properties of undefined (reading 'config')".
+- **Vitest 5** — test runner (`npm run test`), `happy-dom` environment. jest-dom registers through `@testing-library/jest-dom/vitest` in `src/test/setup.ts`. Mock constructors (e.g. `ResizeObserver`) as a `class` — Vitest 4+ does not `new` arrow-function mocks. `npm run test` goes through `scripts/vitest.mjs`, which uppercases the Windows drive letter of the cwd and the Vitest bin: with a lowercase `c:\` (how VS Code spawns) Vitest 5 loads its runner twice and every suite fails with "Cannot read properties of undefined (reading 'config')". Prefer `npm run test` over a bare `npx vitest` on Windows.
 - **@testing-library/react** — component and hook testing
 - **@testing-library/user-event** — simulating user interactions
 - **@testing-library/jest-dom** — DOM assertion matchers
