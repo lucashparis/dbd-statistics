@@ -15,6 +15,9 @@ interface CommunityCarouselProps {
 
 const CARD_GAP = 16;
 const ADVANCE_MS = 4000;
+// Cards visible on a wide screen before any scroll: their avatar is the home
+// page's largest paint, so it must not wait for lazy loading.
+const ABOVE_THE_FOLD_CARDS = 4;
 
 const OPTIONS: { value: Perspective; label: string; Icon: typeof Skull }[] = [
   { value: "survivor", label: "Surv", Icon: Ghost },
@@ -124,13 +127,13 @@ export function CommunityCarousel({ profiles, killerProfiles }: CommunityCarouse
         ref={trackRef}
         className="-m-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scrollbar-dark p-4"
       >
-        {shown.map((profile) => (
+        {shown.map((profile, index) => (
           <div
             key={profile.userId}
             data-card
             className="w-[280px] shrink-0 snap-start sm:w-[300px]"
           >
-            <ProfileCard profile={profile} variant="channel" />
+            <ProfileCard profile={profile} variant="channel" preloadAvatar={index < ABOVE_THE_FOLD_CARDS} />
           </div>
         ))}
       </div>
