@@ -43,9 +43,9 @@ const streaks: StreaksData = {
 };
 
 describe("StatisticsOverview", () => {
-  it("renders the pie chart", () => {
+  it("renders the pie chart once its chunk loads", async () => {
     render(<StatisticsOverview killers={killers} selectedKiller={null} />);
-    expect(screen.getByTestId("pie-chart")).toBeInTheDocument();
+    expect(await screen.findByTestId("pie-chart")).toBeInTheDocument();
   });
 
   it("displays aggregated total wins across all killers", () => {

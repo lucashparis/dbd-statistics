@@ -1,11 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Swords, Skull, Activity, TrendingUp, Flame, TrendingDown } from "lucide-react";
 import { aggregateStats, cn } from "@/lib/utils";
-import { KillersPieChart } from "@/components/organisms/KillersPieChart";
 import { KillerRankingList } from "@/components/organisms/KillerRankingList";
 import { StatItem } from "@/components/molecules/StatItem";
 import type { KillerStats, StreaksData } from "@/types/killer";
+
+// Recharts is the heaviest client dependency; loading it with the chart keeps
+// it out of the first JavaScript the dashboard and public profiles download.
+const KillersPieChart = dynamic(
+  () => import("@/components/organisms/KillersPieChart").then((m) => m.KillersPieChart),
+  { ssr: false, loading: () => <div className="h-70 animate-pulse rounded-lg bg-surface-3" aria-hidden="true" /> },
+);
 
 interface StatisticsOverviewProps {
   killers: KillerStats[];
