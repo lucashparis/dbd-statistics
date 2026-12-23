@@ -15,7 +15,7 @@ Dead by Daylight killer statistics tracker. Authenticated users register wins an
 ### Authentication (NextAuth v5)
 
 - `src/auth.config.ts` — edge-safe config (pages, `session` callback that copies `token.sub` → `session.user.id`). **No Prisma/bcrypt here** — must stay edge-compatible.
-- `src/auth.ts` — full config for the Node runtime. Credentials provider + `bcryptjs`. Exports `auth`, `signIn`, `signOut`.
+- `src/auth.ts` — full config for the Node runtime. Credentials provider + `bcryptjs`. Exports `auth` and the route `handlers` (client components sign in/out via `next-auth/react`).
 - `src/proxy.ts` — Next 16 "proxy" (formerly `middleware`). Redirects unauthenticated requests for `/dashboard` → `/login`, and rate-limits write requests (non-GET) to `/api` via `enforceRateLimit` (keyed by user id, or client IP when unauthenticated). Matcher covers `/dashboard/*` and `/api/*`.
 - **Every data API route** calls `const session = await auth()` and returns `401` when there is no session. Data is scoped by `session.user.id`.
 - Pages: `/login`, `/signup` (public), `/dashboard` (protected). Root `/` is a landing page that redirects to `/dashboard` when already authenticated.
@@ -204,7 +204,7 @@ When adding styles: use the design tokens above, not raw hex values. Use `cn()` 
 
 ## TypeScript types (`src/types/`)
 
-- `killer.ts` — `Killer` (serialized shape; still carries `wins`/`losses` as **derived** numbers, not DB columns), `KillerStats` (`total`, `winRate`), `KillerUpdateAction` (`'win' | 'loss'`), `MatchResult`, `Match`, `HistoryPage`, `Streaks`, `StreaksData`.
+- `killer.ts` — `Killer` (serialized shape; still carries `wins`/`losses` as **derived** numbers, not DB columns), `KillerStats` (`total`, `winRate`), `MatchResult`, `Match`, `HistoryPage`, `Streaks`, `StreaksData`.
 - `team.ts` — `Player`, `TeamMember`, `Team`, `StreakMatch`, `TeamStreak`.
 - `next-auth.d.ts` — module augmentation adding `id` to `session.user`.
 

@@ -7,11 +7,11 @@
 // anchor is 2026, so "midnight local" is always "03:00Z" — the arithmetic is
 // exact without a date library.
 
-export const SEASON_ZONE_OFFSET_HOURS = -3;
-export const SEASON_LENGTH_MONTHS = 3;
-export const SEASON_ANCHOR_YEAR = 2026;
-export const SEASON_ANCHOR_MONTH = 6; // July, 0-indexed
-export const SEASON_ANCHOR_DAY = 15;
+const SEASON_ZONE_OFFSET_HOURS = -3;
+const SEASON_LENGTH_MONTHS = 3;
+const SEASON_ANCHOR_YEAR = 2026;
+const SEASON_ANCHOR_MONTH = 6; // July, 0-indexed
+const SEASON_ANCHOR_DAY = 15;
 export const SEASON_ANCHOR_MS = Date.UTC(
   SEASON_ANCHOR_YEAR,
   SEASON_ANCHOR_MONTH,

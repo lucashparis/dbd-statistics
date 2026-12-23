@@ -7,7 +7,7 @@ export interface Player {
   createdAt: string;
 }
 
-export interface TeamMember {
+interface TeamMember {
   id: number;
   name: string;
   nick: string;
@@ -20,7 +20,7 @@ export interface Team {
   members: TeamMember[];
 }
 
-export interface StreakMatch {
+interface StreakMatch {
   id: number;
   result: MatchResult;
   createdAt: string;
