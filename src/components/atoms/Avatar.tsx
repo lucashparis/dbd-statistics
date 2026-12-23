@@ -11,6 +11,7 @@ interface AvatarProps {
   size?: AvatarSize;
   className?: string;
   preload?: boolean;
+  decorative?: boolean;
 }
 
 const sizeMap: Record<AvatarSize, { box: string; px: number; text: string; icon: number }> = {
@@ -19,12 +20,13 @@ const sizeMap: Record<AvatarSize, { box: string; px: number; text: string; icon:
   lg: { box: "h-20 w-20", px: 80, text: "text-2xl", icon: 32 },
 };
 
-export function Avatar({ imageUrl, label, size = "md", className, preload = false }: AvatarProps) {
+export function Avatar({ imageUrl, label, size = "md", className, preload = false, decorative = false }: AvatarProps) {
   const s = sizeMap[size];
   const initial = label.trim().charAt(0).toUpperCase();
 
   return (
     <span
+      aria-hidden={decorative || undefined}
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-subtle bg-surface-2",
         s.box,
@@ -34,7 +36,7 @@ export function Avatar({ imageUrl, label, size = "md", className, preload = fals
       {imageUrl ? (
         <Image
           src={imageUrl}
-          alt={label || "Avatar"}
+          alt={decorative ? "" : label || "Avatar"}
           fill
           className="object-cover object-top"
           sizes={`${s.px}px`}

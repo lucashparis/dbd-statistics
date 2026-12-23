@@ -40,6 +40,6 @@ describe("Button", () => {
 
   it("applies loss variant class", () => {
     render(<Button variant="loss">Loss</Button>);
-    expect(screen.getByRole("button").className).toContain("text-blood");
+    expect(screen.getByRole("button").className).toContain("text-blood-light");
   });
 });

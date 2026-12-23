@@ -75,7 +75,7 @@ export function CrewCard({
                 <span className="min-w-0">
                   <span className="block truncate text-sm text-white">
                     {m.nick || m.name || "Player"}
-                    {m.isOwner && <span className="ml-1 text-[11px] text-blood">host</span>}
+                    {m.isOwner && <span className="ml-1 text-[11px] text-blood-light">host</span>}
                   </span>
                 </span>
               </span>
@@ -151,7 +151,7 @@ export function CrewCard({
                     <span
                       className={cn(
                         "rounded-full px-2 py-0.5 text-[11px] font-medium",
-                        m.result === "win" ? "bg-blood/15 text-blood" : "bg-white/10 text-white/60"
+                        m.result === "win" ? "bg-blood/15 text-blood-light" : "bg-white/10 text-white/60"
                       )}
                     >
                       {m.result === "win" ? "Win" : "Loss"}
@@ -169,7 +169,7 @@ export function CrewCard({
                               onDeleteMatch?.(crew.id, m.id);
                             }}
                             disabled={deletingMatchId === m.id}
-                            className="text-[11px] font-medium text-blood transition-colors hover:text-blood-dark disabled:opacity-50"
+                            className="text-[11px] font-medium text-blood-light transition-colors hover:text-white disabled:opacity-50"
                             aria-label={`Confirm removing match against ${m.killer.name}`}
                           >
                             Remove

@@ -62,7 +62,7 @@ export function RankSelfBanner({
     >
       <p className="text-sm text-gray-300">
         Your position:{" "}
-        <span className="font-display text-lg font-bold text-blood">#{entry.rank}</span>
+        <span className="font-display text-lg font-bold text-blood-light">#{entry.rank}</span>
         <span className="ml-2 text-muted">({displayName})</span>
       </p>
       <p className="text-sm text-muted">

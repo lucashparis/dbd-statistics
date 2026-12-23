@@ -40,7 +40,7 @@ export function LoginForm() {
       </label>
       <PasswordInput name="password" label="Password" required autoComplete="current-password" />
       <p className="text-right text-xs">
-        <Link href="/forgot-password" className="text-muted transition-colors hover:text-blood">
+        <Link href="/forgot-password" className="text-muted transition-colors hover:text-blood-light">
           Forgot password?
         </Link>
       </p>

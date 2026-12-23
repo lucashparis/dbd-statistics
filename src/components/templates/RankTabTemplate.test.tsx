@@ -114,7 +114,7 @@ describe("RankTabTemplate", () => {
   it("renders a row per entry and a working load-more control", () => {
     mockHook({ entries: [entry("a", 1), entry("b", 2)], hasMore: true });
     render(<RankTabTemplate isActive />);
-    expect(screen.getByRole("link", { name: /view a's statistics/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /\ba\b.*view statistics$/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /load more/i }));
     expect(base.loadMore).toHaveBeenCalled();
   });

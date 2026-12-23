@@ -87,7 +87,7 @@ export function ActionButtons({
           disabled={readOnly || !canUndoLoss}
           title={hint}
           onClick={() => onUndoLoss(killerId)}
-          className="flex-1 py-1 text-xs text-blood/70 hover:text-blood"
+          className="flex-1 py-1 text-xs text-blood-light"
           aria-label="Undo loss"
         >
           {!loadingUndoLoss && <Icon icon={Undo2} size={11} />}

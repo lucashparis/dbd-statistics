@@ -44,8 +44,8 @@ describe("CommunityCarousel", () => {
 
   it("renders a card per profile with navigation controls", () => {
     render(<CommunityCarousel profiles={[summary("a"), summary("b")]} />);
-    expect(screen.getByRole("link", { name: /open a's channel/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /open b's channel/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^a\b.*open channel in a new tab$/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^b\b.*open channel in a new tab$/i })).toBeInTheDocument();
     expect(screen.getByLabelText("Previous members")).toBeInTheDocument();
     expect(screen.getByLabelText("Next members")).toBeInTheDocument();
   });
@@ -55,8 +55,8 @@ describe("CommunityCarousel", () => {
       ...summary(id),
       mainKiller: { id: i, name: "Nurse", imageUrl: "/images/killers/nurse.webp" },
     }));
-    render(<CommunityCarousel profiles={profiles} />);
-    const preloaded = screen.getAllByRole("img").map((img) => img.getAttribute("data-preload") === "true");
+    const { container } = render(<CommunityCarousel profiles={profiles} />);
+    const preloaded = [...container.querySelectorAll("img")].map((img) => img.getAttribute("data-preload") === "true");
     expect(preloaded).toEqual([true, true, true, true, false, false]);
   });
 });

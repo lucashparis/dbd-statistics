@@ -154,7 +154,7 @@ export function BanListManager({
         {loading ? (
           <p className="text-sm text-muted">Loading the ban list…</p>
         ) : error ? (
-          <p className="text-sm text-blood">{error}</p>
+          <p className="text-sm text-blood-light">{error}</p>
         ) : active.length === 0 ? (
           <p className="text-sm text-muted">Nobody is on the ban list.</p>
         ) : (

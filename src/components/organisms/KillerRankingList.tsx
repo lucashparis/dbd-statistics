@@ -55,7 +55,7 @@ function RankingItem({
           <span className="font-semibold text-emerald-400">{killer.wins}</span> W
         </span>
         <span>
-          <span className="font-semibold text-blood">{killer.losses}</span> L
+          <span className="font-semibold text-blood-light">{killer.losses}</span> L
         </span>
         <span>
           <span className="font-semibold text-white">{killer.total}</span> M
@@ -67,7 +67,7 @@ function RankingItem({
           "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold border",
           isGoodRate
             ? "bg-emerald-700/20 text-emerald-400 border-emerald-700/40"
-            : "bg-blood/10 text-blood border-blood/30"
+            : "bg-blood/10 text-blood-light border-blood/30"
         )}
       >
         {formatPercent(killer.winRate)}

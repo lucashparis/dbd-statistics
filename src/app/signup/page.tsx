@@ -19,7 +19,7 @@ export default async function SignupPage() {
         <SignupForm />
         <p className="text-center text-xs text-muted">
           Already have an account?{" "}
-          <Link href="/login" className="text-blood transition-colors hover:text-blood-dark">
+          <Link href="/login" className="text-blood-light underline underline-offset-4 transition-colors hover:text-white">
             Sign in
           </Link>
         </p>

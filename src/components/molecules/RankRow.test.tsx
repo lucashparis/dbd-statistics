@@ -39,22 +39,29 @@ describe("RankRow", () => {
 
   it("links to the internal community profile page", () => {
     render(<RankRow entry={base} metric="matches" />);
-    expect(screen.getByRole("link", { name: /view lucas's statistics/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^#5\b.*lucas.*view statistics$/i })).toHaveAttribute(
       "href",
       "/community/u1"
     );
   });
 
+  it("names the link with its visible text, not an overriding aria-label", () => {
+    render(<RankRow entry={base} metric="matches" />);
+    const link = screen.getByRole("link");
+    expect(link).not.toHaveAttribute("aria-label");
+    expect(link).toHaveAccessibleName(/^#5\s*lucas\s*@dead.*trapper.*42.*71%/i);
+  });
+
   it("falls back to the nick when the name is absent", () => {
     render(<RankRow entry={{ ...base, name: null }} metric="matches" />);
-    expect(screen.getByRole("link", { name: /view dead's statistics/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /dead.*view statistics$/i })).toBeInTheDocument();
   });
 
   it("emphasizes the active metric only", () => {
     const { rerender } = render(<RankRow entry={base} metric="winRate" />);
-    expect(screen.getByText("71%").className).toContain("text-blood");
+    expect(screen.getByText("71%").className).toContain("text-blood-light");
     rerender(<RankRow entry={base} metric="matches" />);
-    expect(screen.getByText("71%").className).not.toContain("text-blood");
+    expect(screen.getByText("71%").className).not.toContain("text-blood-light");
   });
 
   it("shows the You badge only when the row is the viewer's", () => {

@@ -132,7 +132,7 @@ function ProfileForm({ profile, onSave, saving, onRemove, removing, onClose }: P
 
       <div className="space-y-1.5">
         <label htmlFor="profile-nick" className={labelClass}>
-          Nick <span className="text-blood">*</span>
+          Nick <span className="text-blood-light">*</span>
         </label>
         <input
           id="profile-nick"
@@ -183,7 +183,7 @@ function ProfileForm({ profile, onSave, saving, onRemove, removing, onClose }: P
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-blood">
+        <p role="alert" className="text-xs text-blood-light">
           {error}
         </p>
       )}
@@ -194,7 +194,7 @@ function ProfileForm({ profile, onSave, saving, onRemove, removing, onClose }: P
             type="button"
             onClick={handleRemove}
             disabled={removing}
-            className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-blood disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-blood-light disabled:opacity-50"
           >
             <Trash2 size={14} />
             Remove profile

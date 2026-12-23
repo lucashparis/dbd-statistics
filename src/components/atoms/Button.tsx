@@ -18,7 +18,7 @@ const variantStyles: Record<ButtonVariant, string> = {
     "active:scale-95",
   ].join(" "),
   loss: [
-    "bg-blood/20 text-blood border border-blood/50",
+    "bg-blood/20 text-blood-light border border-blood/50",
     "hover:bg-blood hover:text-white hover:shadow-[0_0_12px_rgba(220,20,60,0.4)]",
     "active:scale-95",
   ].join(" "),

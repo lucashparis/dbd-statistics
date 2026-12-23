@@ -13,7 +13,7 @@ export function WinRateBadge({ winRate, className }: WinRateBadgeProps) {
       ? "text-emerald-400"
       : winRate >= 40
         ? "text-amber-400"
-        : "text-blood";
+        : "text-blood-light";
 
   return (
     <div className={cn("space-y-1", className)}>

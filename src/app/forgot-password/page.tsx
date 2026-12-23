@@ -19,7 +19,7 @@ export default async function ForgotPasswordPage() {
         <ForgotPasswordForm />
         <p className="text-center text-xs text-muted">
           Remembered your password?{" "}
-          <Link href="/login" className="text-blood transition-colors hover:text-blood-dark">
+          <Link href="/login" className="text-blood-light underline underline-offset-4 transition-colors hover:text-white">
             Sign in
           </Link>
         </p>

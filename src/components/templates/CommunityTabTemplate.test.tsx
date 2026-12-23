@@ -54,7 +54,7 @@ describe("CommunityTabTemplate", () => {
   it("renders a card per profile and a load-more control when there are more", () => {
     mockHook({ profiles: [summary("a"), summary("b")], hasMore: true });
     render(<CommunityTabTemplate isActive />);
-    expect(screen.getByRole("link", { name: /view a's statistics/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^a\b.*view statistics$/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /load more/i }));
     expect(base.loadMore).toHaveBeenCalled();
   });

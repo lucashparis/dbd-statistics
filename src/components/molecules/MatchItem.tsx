@@ -50,7 +50,7 @@ export function MatchItem({ match, index }: MatchItemProps) {
           "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold border",
           isWin
             ? "bg-emerald-700/20 text-emerald-400 border-emerald-700/40"
-            : "bg-blood/10 text-blood border-blood/30"
+            : "bg-blood/10 text-blood-light border-blood/30"
         )}
       >
         {isWin ? "Victory" : "Defeat"}
