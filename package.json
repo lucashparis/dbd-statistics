@@ -27,7 +27,7 @@
     "lucide-react": "^0.462.0",
     "next": "^16.2.4",
     "next-auth": "^5.0.0-beta.31",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^10.6.11",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "recharts": "^2.13.3",
@@ -37,25 +37,34 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
-    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
-    "@types/node": "^20",
-    "@types/nodemailer": "^8.0.1",
+    "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9",
     "eslint-config-next": "^16.2.10",
-    "happy-dom": "^20.9.0",
+    "happy-dom": "^21.0.4",
     "prisma": "^5.22.0",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5",
-    "vitest": "^2.1.9"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
+  },
+  "overrides": {
+    "nodemailer": "$nodemailer"
+  },
+  "allowScripts": {
+    "@prisma/client": true,
+    "@prisma/engines": true,
+    "esbuild": true,
+    "prisma": true
   }
 }
