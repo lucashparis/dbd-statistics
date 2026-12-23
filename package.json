@@ -14,7 +14,7 @@
     "db:generate": "prisma generate",
     "admin:set": "tsx scripts/set-admin.ts",
     "matches:purge": "tsx scripts/purge-matches.ts",
-    "test": "vitest run",
+    "test": "node scripts/vitest.mjs run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
