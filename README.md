@@ -1,155 +1,84 @@
-# DBD Killer Tracker
+# DBD Statistics
 
-A personal Dead by Daylight statistics tracker. Sign in, log your wins and losses per killer, manage rosters of players and teams, chase team win streaks, browse your match history, and visualize your performance with charts. **All data is per-user and lives behind authentication.**
+A match tracker for Dead by Daylight players. Log each game in one click, see your win rate per killer, follow your streaks season by season, and share a public profile with the community.
 
-## Stack
-
-- **Next.js 16** — App Router, Server Components, `proxy` (formerly middleware)
-- **React 19** — with the React Compiler enabled
-- **TypeScript** — strict mode
-- **NextAuth v5** — credentials auth (email + password, bcrypt)
-- **Prisma ORM** — PostgreSQL, multi-user schema
-- **Zod** — input validation at API boundaries
-- **TanStack Query v5** — client server-state (caching, invalidation, optimistic updates)
-- **Tailwind CSS v4** — utility-first styling
-- **Recharts** — interactive pie charts
-- **Vitest** + Testing Library — unit/component/hook tests
-- **Atomic Design** — component hierarchy
-
-## Setup
-
-### 1. Prerequisites
-
-- Node.js 20+
-- PostgreSQL database
-
-### 2. Environment
-
-```bash
-cp .env.example .env
-```
-
-Fill in `.env`:
-
-```env
-# Pooled connection
-DATABASE_URL="postgresql://user:password@localhost:5432/dbd_statistics"
-# Direct (non-pooled) connection — used by Prisma migrate / db push
-DATABASE_URL_UNPOOLED="postgresql://user:password@localhost:5432/dbd_statistics"
-# NextAuth secret — generate with: npx auth secret
-AUTH_SECRET="…"
-# Password for the default seeded account
-SEED_DEFAULT_PASSWORD="…"
-# Rate limiting (Upstash Redis REST) — optional; required for real rate
-# limiting on serverless. Unset = rate limiting disabled (fail-open).
-UPSTASH_REDIS_REST_URL="…"
-UPSTASH_REDIS_REST_TOKEN="…"
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Set up the database
-
-```bash
-npm run db:generate
-npm run db:push
-```
-
-### 5. Seed killers
-
-Populate the database with the Dead by Daylight killer roster:
-
-```bash
-npm run db:seed
-```
-
-### 6. Run the dev server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000), then sign up / log in.
-
----
-
-## Available Scripts
-
-| Script | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | `prisma generate` + production build |
-| `npm run start` | Start production server |
-| `npm run lint` | ESLint (`eslint .`) |
-| `npm run test` | Run the Vitest suite |
-| `npm run db:generate` | Generate Prisma client |
-| `npm run db:push` | Push schema to database |
-| `npm run db:seed` | Seed killers |
-| `npm run db:studio` | Open Prisma Studio |
-
-Run `npx tsc --noEmit` for a typecheck (part of the CI gate).
+**Live:** https://dbd-statistics.vercel.app
 
 ## Features
 
-### Authentication
-- Email + password sign-up and login (NextAuth v5, bcrypt hashing)
-- `/dashboard` is protected; unauthenticated visitors are redirected to `/login`
-- All data is scoped to the signed-in user
+- **One-click logging.** Record a win or a loss against a killer, or as that killer in killer mode. The grid updates before the server answers and rolls back on failure. Undo asks for confirmation.
+- **Survivor and killer modes.** Each mode has its own grid, history, streaks and rank, and they never mix.
+- **Seasons.** Three-month windows, with a selector for past seasons and all time. Past seasons are read-only.
+- **Statistics.** Totals, win rate, longest win and loss runs, a pie chart and a ranking, overall or for one killer.
+- **Crews.** Invite up to three community members and share a win streak. A match logged once counts for every member.
+- **Community.** An opt-in public profile with a nick, a main killer and survivor and a channel link. Profiles appear in a carousel on the home page and in a leaderboard.
+- **Accounts.** Email and password sign-in, password reset by email, and a ban list for moderators.
+- **Changelog.** An in-app page listing every shipped feature.
 
-### Killers
-- Search autocomplete with killer portrait + name
-- Grid of all killers (responsive: 2 cols mobile → 5+ cols desktop)
-- Per-card: wins, losses, total matches, win rate with progress bar
-- One-click win/loss registration, with undo — each action records or removes a `Match`
+## Stack
 
-### Statistics
-- Global overview: total wins, losses, matches, win rate
-- Pie chart: top killers by matches played (or wins vs losses for a specific killer)
-- Longest win/loss streaks (global and per-killer), server-cached
-- Filter by killer for detailed individual stats
+- Next.js 16 (App Router, Turbopack, React Compiler) and React 19
+- TypeScript in strict mode
+- PostgreSQL on Neon, with Prisma
+- Auth.js (NextAuth v5) with credentials
+- TanStack Query for server state, Zod at every API boundary
+- Tailwind CSS 4, Radix UI, Recharts
+- Vitest and Testing Library
+- Hosted on Vercel, with rate limiting on Upstash Redis
 
-### Players & Teams
-- Manage a roster of players (name + nick)
-- Build teams from players and track team win streaks
+## How it works
 
-### History
-- Paginated log of every recorded match
+- **Every number comes from the match log.** Each game is one `Match` row. Wins, losses, streaks, ranks and history are all derived from that table; no counter column exists that could drift.
+- **Seasons are computed, not stored.** A season is a date window over `Match.createdAt`, worked out in [`src/lib/seasons.ts`](src/lib/seasons.ts). There is no season table to keep in sync.
+- **Crew matches fan out.** A shared match is stored once for the crew streak, plus one personal `Match` per member, so it also counts in each member's own statistics.
+- **Public data is opt-in.** Creating a profile is the consent to appear in the community. Public pages read a whitelisted projection in [`src/lib/community.ts`](src/lib/community.ts) and never select emails.
+- **Server first.** Pages render on the server. Interactive parts are client components, and heavy ones such as the chart load only when shown.
 
-## Data model
+The design decisions are recorded as ADRs in [`CLAUDE.md`](CLAUDE.md).
 
-Win/loss counts are **not** stored as columns. Each recorded game is a `Match` row, and all aggregates (grid, pie chart, streaks, history) are **derived** from `Match` — a single source of truth. Core models: `User`, `Killer`, `Player`, `Team`, `TeamPlayer`, `Match`, `StreakRun`. See `prisma/schema.prisma`.
-
-## Updating Killer Images
-
-The seed uses Dead by Daylight Wiki images (Fandom) plus a few local files under `public/images/killers/`. To fix a broken image, edit `prisma/seed.ts` and re-run `npm run db:seed`, or update directly in Prisma Studio (`npm run db:studio`).
-
-## Project Structure
+## Project structure
 
 ```
-src/
-├── app/
-│   ├── api/                # REST endpoints (killers, players, teams, streaks, history, stats, signup, auth)
-│   ├── login/ signup/      # public auth pages
-│   ├── dashboard/          # protected app (page.tsx server + page.client.tsx)
-│   └── page.tsx            # landing page
-├── auth.ts                 # NextAuth (Node runtime: Prisma + bcrypt)
-├── auth.config.ts          # edge-safe NextAuth config
-├── proxy.ts                # route protection (Next 16 proxy / middleware)
-├── components/
-│   ├── atoms/ molecules/ organisms/ templates/
-├── hooks/                  # useKillers, useHistory, useStreaks, usePlayers, useTeams, useTeamStreaks, useAutocomplete
-├── lib/                    # prisma, utils, killers, api, streak, teams, auth-*
-└── types/                  # killer.ts, team.ts, next-auth.d.ts
-prisma/
-├── schema.prisma           # multi-user DB schema
-└── seed.ts                 # killer roster seed
-.github/workflows/ci.yml    # typecheck · lint · test · build
+prisma/              schema, migrations and the roster seed
+public/images/       killer and survivor portraits
+scripts/             admin and moderation command-line tools
+src/app/             pages and API routes
+src/components/      atoms, molecules, organisms and templates (Atomic Design)
+src/contexts/        mode and season selection
+src/hooks/           TanStack Query hooks
+src/lib/             domain logic: matches, streaks, seasons, crews, community, auth
+src/types/           shared TypeScript types
 ```
 
-## CI
+## Running locally
 
-Every push/PR to `master` runs `.github/workflows/ci.yml`: install → `prisma generate` → typecheck → lint → test → build. Deploy is automatic on merge, so enable **branch protection** on `master` and mark the `verify` job as a **required status check**.
+Requires Node.js 22 or later and a PostgreSQL database.
+
+```bash
+cp .env.example .env   # then fill in the database URL and AUTH_SECRET
+npm install
+npm run db:push        # create the tables
+npm run db:seed        # load the killer and survivor rosters
+npm run dev
+```
+
+Open http://localhost:3000 and create an account. [`.env.example`](.env.example) documents every variable. Rate limiting, email and the feature flags are optional.
+
+## Checks
+
+```bash
+npm run lint        # ESLint
+npm run typecheck   # TypeScript
+npm run test        # Vitest
+npm run build       # production build
+```
+
+GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) runs all four on every push and pull request to `master`. Merging to `master` deploys to production, so the check must pass first. Dependabot opens one grouped update a month.
+
+## License
+
+The **source code** is under the [MIT License](LICENSE).
+
+The **images are not**. The portraits in `public/images/` are not licensed for reuse.
+
+Dead by Daylight and its characters belong to Behaviour Interactive. This is a fan project, not affiliated with or endorsed by Behaviour Interactive.
