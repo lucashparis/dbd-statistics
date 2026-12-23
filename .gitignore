@@ -39,3 +39,6 @@ prisma/*.db
 
 # Database backups (contain real data — never commit)
 backups/
+
+# playwright mcp
+/.playwright-mcp/

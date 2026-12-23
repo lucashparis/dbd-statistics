@@ -7,7 +7,11 @@ on:
     branches: [master]
 
 # Deploy is automatic on merge to master, so this gate must be green before merge.
-# Enable branch protection on `master` and mark the `verify` job as a required check.
+# Branch protection requires this job by its display name: renaming it leaves
+# every pull request waiting on a check that never reports.
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -16,6 +20,7 @@ jobs:
   verify:
     name: Typecheck · Lint · Test · Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       # Dummy values — CI never connects to a real database. Prisma generate and
       # Next build only need these variables to be present, not valid.
@@ -23,11 +28,11 @@ jobs:
       DATABASE_URL_UNPOOLED: postgresql://user:pass@localhost:5432/ci
       AUTH_SECRET: ci-dummy-secret-not-used-for-real-auth
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -37,7 +42,7 @@ jobs:
         run: npx prisma generate
 
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: npm run typecheck
 
       - name: Lint
         run: npm run lint

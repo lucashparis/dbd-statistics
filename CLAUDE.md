@@ -6,7 +6,7 @@ Dead by Daylight killer statistics tracker. Authenticated users register wins an
 
 **All match/roster data is per-user** and lives behind authentication. The **only** publicly exposed data is the opt-in community projection: a user becomes discoverable **only** by creating a `Profile` row, and only whitelisted fields (nick, name, channel link, main killer, aggregate stats) are ever served publicly — **never** `email`/`password`. See `src/lib/community.ts` for the single public read path.
 
-**Stack:** Next.js 16 (App Router) · React 19 · TypeScript 5 (strict) · PostgreSQL + Prisma 5 · NextAuth v5 (credentials) · Zod 4 · TanStack Query v5 · Tailwind CSS v4 · Radix UI · Recharts · Vitest
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript 5 (strict) · PostgreSQL + Prisma 5 · NextAuth v5 (credentials) · Zod 4 · TanStack Query v5 · Tailwind CSS v4 · Radix UI · Recharts 3 · Vitest 5
 
 ---
 
@@ -217,7 +217,7 @@ npm run dev      # start dev server (localhost:3000)
 npm run build    # prisma generate + next build
 npm run lint     # eslint . (Next 16 removed `next lint`)
 npm run test     # vitest run
-npx tsc --noEmit # typecheck — part of the CI gate
+npm run typecheck # tsc --noEmit — part of the CI gate
 ```
 
 ### Environment variables
@@ -235,7 +235,7 @@ UPSTASH_REDIS_REST_TOKEN="…"  # optional — pairs with the URL above
 
 ### CI
 
-`.github/workflows/ci.yml` runs on push/PR to `master`: `npm ci` → `prisma generate` → `tsc --noEmit` → `lint` → `test` → `build` (Node 20, dummy env — never touches a real DB). The job id is `verify`. Deploy is automatic on merge, so `verify` must be a **required status check** with branch protection on `master`.
+`.github/workflows/ci.yml` runs on push/PR to `master`: `npm ci` → `prisma generate` → `typecheck` → `lint` → `test` → `build` (Node 24, dummy env — never touches a real DB). The job id is `verify`; branch protection requires it by its display name, so do not rename it. `.github/dependabot.yml` opens one grouped minor/patch PR a month (framework majors are ignored — plan them as migrations). Deploy is automatic on merge, so `verify` must be a **required status check** with branch protection on `master`.
 
 ---
 
@@ -245,7 +245,7 @@ UPSTASH_REDIS_REST_TOKEN="…"  # optional — pairs with the URL above
 
 ### Stack
 
-- **Vitest** — test runner (`npm run test`), `happy-dom` environment
+- **Vitest 5** — test runner (`npm run test`), `happy-dom` environment. jest-dom registers through `@testing-library/jest-dom/vitest` in `src/test/setup.ts`. Mock constructors (e.g. `ResizeObserver`) as a `class` — Vitest 4+ does not `new` arrow-function mocks. ⚠️ On Windows, run from a shell whose cwd has an **uppercase** drive letter (`C:\…`): with a lowercase `c:\` Vitest 5 loads its runner twice and every suite fails with "Cannot read properties of undefined (reading 'config')".
 - **@testing-library/react** — component and hook testing
 - **@testing-library/user-event** — simulating user interactions
 - **@testing-library/jest-dom** — DOM assertion matchers
