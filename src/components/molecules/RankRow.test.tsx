@@ -49,7 +49,7 @@ describe("RankRow", () => {
     render(<RankRow entry={base} metric="matches" />);
     const link = screen.getByRole("link");
     expect(link).not.toHaveAttribute("aria-label");
-    expect(link).toHaveAccessibleName(/#5.*lucas.*@dead.*trapper.*42.*71%/i);
+    expect(link).toHaveAccessibleName(/^#5\s*lucas\s*@dead.*trapper.*42.*71%/i);
   });
 
   it("falls back to the nick when the name is absent", () => {

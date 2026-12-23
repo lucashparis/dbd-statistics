@@ -55,8 +55,8 @@ describe("CommunityCarousel", () => {
       ...summary(id),
       mainKiller: { id: i, name: "Nurse", imageUrl: "/images/killers/nurse.webp" },
     }));
-    render(<CommunityCarousel profiles={profiles} />);
-    const preloaded = screen.getAllByRole("img").map((img) => img.getAttribute("data-preload") === "true");
+    const { container } = render(<CommunityCarousel profiles={profiles} />);
+    const preloaded = [...container.querySelectorAll("img")].map((img) => img.getAttribute("data-preload") === "true");
     expect(preloaded).toEqual([true, true, true, true, false, false]);
   });
 });

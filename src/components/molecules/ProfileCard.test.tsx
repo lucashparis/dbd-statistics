@@ -41,11 +41,11 @@ describe("ProfileCard", () => {
   it("names each link variant with its visible text, not an overriding aria-label", () => {
     const { rerender } = render(<ProfileCard profile={base} variant="channel" />);
     expect(screen.getByRole("link")).not.toHaveAttribute("aria-label");
-    expect(screen.getByRole("link")).toHaveAccessibleName(/lucas.*@dead.*trapper.*nea karlsson/i);
+    expect(screen.getByRole("link")).toHaveAccessibleName(/^lucas\s*@dead.*trapper.*nea karlsson/i);
 
     rerender(<ProfileCard profile={base} variant="internal" />);
     expect(screen.getByRole("link")).not.toHaveAttribute("aria-label");
-    expect(screen.getByRole("link")).toHaveAccessibleName(/lucas.*@dead.*trapper.*nea karlsson/i);
+    expect(screen.getByRole("link")).toHaveAccessibleName(/^lucas\s*@dead.*trapper.*nea karlsson/i);
   });
 
   it("is not a link in the channel variant when there is no channel url", () => {

@@ -25,7 +25,7 @@ function CardBody({ profile, preloadAvatar }: { profile: PublicProfileSummary; p
   return (
     <>
       <div className="flex items-center gap-3">
-        <Avatar imageUrl={profile.mainKiller?.imageUrl} label={displayName} size="lg" preload={preloadAvatar} />
+        <Avatar imageUrl={profile.mainKiller?.imageUrl} label={displayName} size="lg" preload={preloadAvatar} decorative />
         <div className="min-w-0">
           <p className="truncate font-display text-lg font-semibold text-white">{displayName}</p>
           <p className="truncate text-xs text-muted">@{profile.nick}</p>

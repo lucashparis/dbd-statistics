@@ -21,6 +21,12 @@ describe("Avatar", () => {
     expect(screen.getByRole("img", { name: "Lucas" })).toHaveAttribute("data-preload", "true");
   });
 
+  it("hides a decorative avatar from assistive tech so a named parent is not read twice", () => {
+    const { container } = render(<Avatar imageUrl="https://x/n.png" label="Lucas" decorative />);
+    expect(screen.queryByRole("img", { name: "Lucas" })).not.toBeInTheDocument();
+    expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("falls back to the first letter of the label when there is no image", () => {
     render(<Avatar label="Lucas" />);
     expect(screen.queryByRole("img")).not.toBeInTheDocument();

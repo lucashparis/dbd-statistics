@@ -49,7 +49,7 @@ export function RankRow({ entry, metric, isMe = false }: RankRowProps) {
         <span className="w-7 shrink-0 text-center font-display text-lg font-bold text-muted sm:w-10 sm:text-xl">
           #{entry.rank}
         </span>
-        <Avatar imageUrl={entry.mainKiller?.imageUrl} label={displayName} size="md" />
+        <Avatar imageUrl={entry.mainKiller?.imageUrl} label={displayName} size="md" decorative />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <p className="truncate font-display text-base font-semibold text-white">{displayName}</p>
